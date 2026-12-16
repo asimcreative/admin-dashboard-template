@@ -186,7 +186,7 @@ textarea {
 
 .skip-link {
   position: fixed;
-  top: 8px;
+  top: -100px;
   left: 8px;
   z-index: 100;
   padding: 10px 16px;
@@ -199,6 +199,7 @@ textarea {
 }
 
 .skip-link:focus {
+  top: 8px;
   transform: none;
 }
 
@@ -2227,6 +2228,109 @@ th[aria-sort="ascending"] .sort-button .icon {
   .product-grid.is-list .product-foot {
     justify-content: flex-start;
   }
+}
+
+/* Customer profile ------------------------------------------------------ */
+
+.stack {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  min-width: 0;
+}
+
+.grid-kpi-compact {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.grid-kpi-compact .kpi-value {
+  font-size: 1.5rem;
+}
+
+.profile-card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.profile-card .avatar-lg {
+  margin-bottom: 6px;
+}
+
+.profile-card-name {
+  font-size: 1.25rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 2px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.directory {
+  display: grid;
+  gap: 2px;
+  max-height: 360px;
+  margin: 12px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.directory-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.directory-link:hover {
+  background: var(--surface-2);
+}
+
+.directory-link[aria-current="page"] {
+  background: var(--primary-soft);
+}
+
+.directory-link[aria-current="page"] .person-name {
+  color: var(--primary-text);
+}
+
+.note-list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  padding: 12px 14px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface-2);
+}
+
+.note-form {
+  display: grid;
+  gap: 8px;
 }
 
 /* Small screens ---------------------------------------------------------- */

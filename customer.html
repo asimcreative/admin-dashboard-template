@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer details · Orbit Admin</title>
+  <meta name="description" content="Customer profile with lifetime value, monthly spend chart, order history, tags and notes.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/charts.css">
+  <script src="assets/js/theme-init.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/pages/customer.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand">
+        <a class="brand-link" href="index.html">
+          <img class="brand-mark" src="assets/img/favicon.svg" alt="" width="36" height="36">
+          <span class="brand-name">Orbit Admin</span>
+        </a>
+        <button type="button" class="icon-button sidebar-close" data-action="close-drawer" aria-label="Close navigation"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-x"></use></svg></button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main">
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-overview">Overview</p>
+          <ul class="nav-list" aria-labelledby="nav-overview">
+            <li><a class="nav-link" href="index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-grid"></use></svg><span class="nav-label">Dashboard</span></a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-commerce">Commerce</p>
+          <ul class="nav-list" aria-labelledby="nav-commerce">
+            <li><a class="nav-link" href="orders.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-cart"></use></svg><span class="nav-label">Orders</span><span class="nav-count">7<span class="visually-hidden"> pending</span></span></a></li>
+            <li><a class="nav-link" href="products.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-box"></use></svg><span class="nav-label">Products</span></a></li>
+            <li><a class="nav-link" href="customer.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-users"></use></svg><span class="nav-label">Customers</span></a></li>
+            <li><a class="nav-link" href="invoices.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-file"></use></svg><span class="nav-label">Invoices</span></a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-account">Account</p>
+          <ul class="nav-list" aria-labelledby="nav-account">
+            <li><a class="nav-link" href="settings.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-settings"></use></svg><span class="nav-label">Settings</span></a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-pages">Pages</p>
+          <ul class="nav-list" aria-labelledby="nav-pages">
+            <li><a class="nav-link" href="login.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-login"></use></svg><span class="nav-label">Sign in</span></a></li>
+            <li><a class="nav-link" href="register.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-user-plus"></use></svg><span class="nav-label">Register</span></a></li>
+            <li><a class="nav-link" href="404.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-alert"></use></svg><span class="nav-label">Error 404</span></a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="sidebar-card">
+        <p><strong>Orbit Admin 1.0</strong></p>
+        <p>A free dashboard template in plain HTML, CSS and JavaScript.</p>
+        <a href="https://github.com/asimcreative/admin-dashboard-template">Get the source</a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" class="icon-button" data-action="toggle-sidebar" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse sidebar"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-menu"></use></svg></button>
+        <form class="topbar-search" role="search" action="orders.html" aria-label="Site search">
+          <label class="visually-hidden" for="global-search">Search orders</label>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-search"></use></svg>
+          <input class="topbar-search-input" id="global-search" name="q" type="search" placeholder="Search" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+          <button type="submit" class="visually-hidden">Search</button>
+        </form>
+        <div class="topbar-actions">
+          <button type="button" class="icon-button theme-toggle" data-action="toggle-theme" aria-label="Switch theme">
+            <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-sun"></use></svg>
+            <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-moon"></use></svg>
+          </button>
+          <div class="menu">
+            <button type="button" class="icon-button" data-menu-button aria-controls="notifications-panel" aria-expanded="false" aria-label="Notifications">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-bell"></use></svg>
+              <span class="badge-dot" aria-hidden="true" hidden></span>
+            </button>
+            <div class="menu-panel" id="notifications-panel" hidden>
+              <div class="menu-panel-header">
+                <p><strong>Notifications</strong></p>
+                <button type="button" class="link-button" data-action="mark-all-read">Mark all as read</button>
+              </div>
+              <ul class="notification-list" id="notification-list">
+                <li class="notification"><span class="notification-meta">Loading notifications</span></li>
+              </ul>
+              <div class="menu-panel-footer"><a href="orders.html">View all orders</a></div>
+            </div>
+          </div>
+          <div class="menu">
+            <button type="button" class="profile-button" data-menu-button aria-controls="profile-panel" aria-expanded="false" aria-label="Account menu for Hira Qureshi">
+              <span class="avatar avatar-sm" aria-hidden="true">HQ</span>
+              <span class="profile-text">
+                <span class="profile-name">Hira Qureshi</span>
+                <span class="profile-role">Store admin</span>
+              </span>
+              <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chevron-down"></use></svg>
+            </button>
+            <div class="menu-panel profile-panel" id="profile-panel" hidden>
+              <ul>
+                <li><a class="menu-item" href="settings.html#profile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-user"></use></svg>My profile</a></li>
+                <li><a class="menu-item" href="settings.html#notifications"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-bell"></use></svg>Notification settings</a></li>
+                <li><a class="menu-item" href="invoices.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-file"></use></svg>Billing</a></li>
+                <li class="menu-divider"><a class="menu-item" href="login.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-logout"></use></svg>Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="content" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="customer.html">Customers</a></li>
+                <li><a href="#main" aria-current="page" id="crumb-name">Customer</a></li>
+              </ol>
+            </nav>
+            <h1 id="customer-heading">Customer</h1>
+            <p class="page-subtitle" id="customer-subtitle">Profile, spend and order history.</p>
+          </div>
+          <div class="page-actions">
+            <a class="button button-secondary" id="customer-email" href="mailto:hello@example.com">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-mail"></use></svg>
+              Email
+            </a>
+            <a class="button" href="#edit-customer" data-demo="Demo: editing customers needs a backend. Connect this button to your own form.">Edit customer</a>
+          </div>
+        </div>
+
+        <noscript><p class="noscript-note">Customer details are filled from data/customers.json and data/orders.json with JavaScript. Turn JavaScript on to see them.</p></noscript>
+
+        <div class="grid grid-1-2">
+          <div class="stack">
+            <section class="card" aria-labelledby="profile-title">
+              <div class="card-body profile-card" id="profile">
+                <span class="avatar avatar-lg" id="profile-avatar" aria-hidden="true">&nbsp;</span>
+                <h2 class="profile-card-name" id="profile-title">Customer</h2>
+                <p class="muted" id="profile-email">&nbsp;</p>
+                <p id="profile-status"></p>
+                <ul class="tag-list" id="profile-tags" aria-label="Tags"></ul>
+              </div>
+              <div class="card-footer">
+                <dl class="dl-grid" id="profile-details"></dl>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="directory-title">
+              <div class="card-header">
+                <h2 class="card-title" id="directory-title">All customers</h2>
+              </div>
+              <div class="card-body">
+                <label class="visually-hidden" for="customer-filter">Filter customers</label>
+                <div class="input-search">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-search"></use></svg>
+                  <input class="input" id="customer-filter" type="search" placeholder="Filter by name or city" autocomplete="off">
+                </div>
+                <ul class="directory" id="customer-directory"></ul>
+              </div>
+            </section>
+          </div>
+
+          <div class="stack">
+            <section aria-labelledby="customer-stats-heading">
+              <h2 class="visually-hidden" id="customer-stats-heading">Customer figures</h2>
+              <div class="grid grid-kpi grid-kpi-compact" id="customer-stats">
+                <article class="card kpi"><h3 class="kpi-label">Lifetime spend</h3><p class="kpi-value" data-stat="spend">&nbsp;</p></article>
+                <article class="card kpi"><h3 class="kpi-label">Orders</h3><p class="kpi-value" data-stat="orders">&nbsp;</p></article>
+                <article class="card kpi"><h3 class="kpi-label">Average order</h3><p class="kpi-value" data-stat="average">&nbsp;</p></article>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="spend-title">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="spend-title">Spend by month</h2>
+                  <p class="card-subtitle">Order totals, October to December 2026</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div id="spend-chart"></div>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="history-title">
+              <div class="card-header">
+                <h2 class="card-title" id="history-title">Order history</h2>
+              </div>
+              <div class="card-body">
+                <section class="table-wrap" tabindex="0" aria-label="Order history table">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Order</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="num">Items</th>
+                        <th scope="col" class="num">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody id="customer-orders">
+                      <tr><td colspan="5" class="table-empty">Loading orders</td></tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="notes-title">
+              <div class="card-header">
+                <h2 class="card-title" id="notes-title">Notes</h2>
+              </div>
+              <div class="card-body">
+                <ul class="note-list" id="note-list"></ul>
+                <form class="note-form" id="note-form" novalidate>
+                  <label for="note-text">Add a note</label>
+                  <textarea class="textarea" id="note-text" name="note" rows="3" maxlength="500" aria-describedby="note-error"></textarea>
+                  <p class="field-error" id="note-error"></p>
+                  <div><button type="submit" class="button button-sm">Save note</button></div>
+                </form>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <p>&copy; 2026 Orbit Admin. All data on this demo is fictional.</p>
+        <p>Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a></p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
