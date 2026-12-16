@@ -1,5 +1,5 @@
 [
-  { "type": "order", "title": "New order #ORB-1048", "text": "Layla Haddad placed an order for $312.40.", "minutesAgo": 4, "unread": true },
+  { "type": "order", "title": "New order #ORB-1072", "text": "Layla Haddad placed an order for $95.50.", "minutesAgo": 4, "unread": true },
   { "type": "stock", "title": "Low stock: Linen Throw Blanket", "text": "Only 6 left in stock. Reorder soon.", "minutesAgo": 38, "unread": true },
   { "type": "payment", "title": "Payout sent", "text": "$8,420.00 is on its way to your bank account.", "minutesAgo": 150, "unread": true },
   { "type": "customer", "title": "New customer", "text": "Tomás Rivera created an account.", "minutesAgo": 420, "unread": false },

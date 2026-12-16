@@ -110,6 +110,8 @@ function initSidebar() {
     root.dataset.drawer = 'open';
     sync();
     const current = sidebar.querySelector('[aria-current="page"]') || sidebar.querySelector('a, button');
+    // Reading layout applies the new styles, so the drawer is visible and can take focus.
+    void sidebar.offsetWidth;
     current?.focus();
   };
 
@@ -236,7 +238,7 @@ async function initNotifications() {
       const when = timeAgo(new Date(Date.now() - item.minutesAgo * 60000));
       return `<li class="notification${item.unread ? ' is-unread' : ''}">
         <span class="notification-icon ${NOTIFICATION_TONES[item.type] ?? ''}">${icon(NOTIFICATION_ICONS[item.type] || 'bell')}</span>
-        <span>
+        <span class="notification-body">
           <span class="notification-title">${escapeHtml(item.title)}${item.unread ? '<span class="visually-hidden"> (unread)</span>' : ''}</span>
           <span class="notification-meta">${escapeHtml(item.text)}</span>
           <span class="notification-meta"><time datetime="${new Date(Date.now() - item.minutesAgo * 60000).toISOString()}">${when}</time></span>

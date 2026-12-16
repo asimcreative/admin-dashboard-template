@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit Admin: free HTML admin dashboard template</title>
+  <meta name="description" content="A free admin dashboard template in plain HTML, modern CSS and vanilla JavaScript. Collapsible sidebar, KPI cards, SVG charts, sortable orders table, invoices, settings and auth pages, with dark mode.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://asimcreative.github.io/admin-dashboard-template/">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="theme-color" content="#111527">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orbit Admin">
+  <meta property="og:title" content="Orbit Admin: free HTML admin dashboard template">
+  <meta property="og:description" content="Plain HTML, CSS and JavaScript admin panel with SVG charts, data tables, invoices, settings, auth pages and dark mode. No frameworks.">
+  <meta property="og:url" content="https://asimcreative.github.io/admin-dashboard-template/">
+  <meta property="og:image" content="https://asimcreative.github.io/admin-dashboard-template/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Orbit Admin dashboard with KPI cards, a revenue line chart and a sales channel donut chart">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/charts.css">
+  <script src="assets/js/theme-init.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/pages/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand">
+        <a class="brand-link" href="index.html">
+          <img class="brand-mark" src="assets/img/favicon.svg" alt="" width="36" height="36">
+          <span class="brand-name">Orbit Admin</span>
+        </a>
+        <button type="button" class="icon-button sidebar-close" data-action="close-drawer" aria-label="Close navigation"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-x"></use></svg></button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main">
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-overview">Overview</p>
+          <ul class="nav-list" aria-labelledby="nav-overview">
+            <li><a class="nav-link" href="index.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-grid"></use></svg><span class="nav-label">Dashboard</span></a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-commerce">Commerce</p>
+          <ul class="nav-list" aria-labelledby="nav-commerce">
+            <li><a class="nav-link" href="orders.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-cart"></use></svg><span class="nav-label">Orders</span><span class="nav-count">7<span class="visually-hidden"> pending</span></span></a></li>
+            <li><a class="nav-link" href="products.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-box"></use></svg><span class="nav-label">Products</span></a></li>
+            <li><a class="nav-link" href="customer.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-users"></use></svg><span class="nav-label">Customers</span></a></li>
+            <li><a class="nav-link" href="invoices.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-file"></use></svg><span class="nav-label">Invoices</span></a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-account">Account</p>
+          <ul class="nav-list" aria-labelledby="nav-account">
+            <li><a class="nav-link" href="settings.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-settings"></use></svg><span class="nav-label">Settings</span></a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-pages">Pages</p>
+          <ul class="nav-list" aria-labelledby="nav-pages">
+            <li><a class="nav-link" href="login.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-login"></use></svg><span class="nav-label">Sign in</span></a></li>
+            <li><a class="nav-link" href="register.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-user-plus"></use></svg><span class="nav-label">Register</span></a></li>
+            <li><a class="nav-link" href="404.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-alert"></use></svg><span class="nav-label">Error 404</span></a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="sidebar-card">
+        <p><strong>Orbit Admin 1.0</strong></p>
+        <p>A free dashboard template in plain HTML, CSS and JavaScript.</p>
+        <a href="https://github.com/asimcreative/admin-dashboard-template">Get the source</a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" class="icon-button" data-action="toggle-sidebar" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse sidebar"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-menu"></use></svg></button>
+        <form class="topbar-search" role="search" action="orders.html">
+          <label class="visually-hidden" for="global-search">Search orders</label>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-search"></use></svg>
+          <input class="topbar-search-input" id="global-search" name="q" type="search" placeholder="Search orders" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+          <button type="submit" class="visually-hidden">Search</button>
+        </form>
+        <div class="topbar-actions">
+          <button type="button" class="icon-button theme-toggle" data-action="toggle-theme" aria-label="Switch theme">
+            <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-sun"></use></svg>
+            <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-moon"></use></svg>
+          </button>
+          <div class="menu">
+            <button type="button" class="icon-button" data-menu-button aria-controls="notifications-panel" aria-expanded="false" aria-label="Notifications">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-bell"></use></svg>
+              <span class="badge-dot" aria-hidden="true" hidden></span>
+            </button>
+            <div class="menu-panel" id="notifications-panel" hidden>
+              <div class="menu-panel-header">
+                <p><strong>Notifications</strong></p>
+                <button type="button" class="link-button" data-action="mark-all-read">Mark all as read</button>
+              </div>
+              <ul class="notification-list" id="notification-list">
+                <li class="notification"><span class="notification-meta">Loading notifications</span></li>
+              </ul>
+              <div class="menu-panel-footer"><a href="orders.html">View all orders</a></div>
+            </div>
+          </div>
+          <div class="menu">
+            <button type="button" class="profile-button" data-menu-button aria-controls="profile-panel" aria-expanded="false" aria-label="Account menu for Hira Qureshi">
+              <span class="avatar avatar-sm" aria-hidden="true">HQ</span>
+              <span class="profile-text">
+                <span class="profile-name">Hira Qureshi</span>
+                <span class="profile-role">Store admin</span>
+              </span>
+              <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chevron-down"></use></svg>
+            </button>
+            <div class="menu-panel profile-panel" id="profile-panel" hidden>
+              <ul>
+                <li><a class="menu-item" href="settings.html#profile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-user"></use></svg>My profile</a></li>
+                <li><a class="menu-item" href="settings.html#notifications"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-bell"></use></svg>Notification settings</a></li>
+                <li><a class="menu-item" href="invoices.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-file"></use></svg>Billing</a></li>
+                <li class="menu-divider"><a class="menu-item" href="login.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-logout"></use></svg>Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="content" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="page-subtitle">Welcome back, Hira. Here is how Orbit Store is doing.</p>
+          </div>
+          <div class="page-actions">
+            <fieldset class="segmented" id="range-picker">
+              <legend class="visually-hidden">Date range</legend>
+              <label><input type="radio" name="range" value="7d"><span>7 days</span></label>
+              <label><input type="radio" name="range" value="30d" checked><span>30 days</span></label>
+              <label><input type="radio" name="range" value="12m"><span>12 months</span></label>
+            </fieldset>
+            <button type="button" class="button button-secondary" id="download-report">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-download"></use></svg>
+              Download CSV
+            </button>
+          </div>
+        </div>
+
+        <noscript><p class="noscript-note">This dashboard draws its numbers and charts with JavaScript. Turn JavaScript on to see the demo data.</p></noscript>
+
+        <section aria-labelledby="kpi-heading">
+          <h2 id="kpi-heading" class="visually-hidden">Key figures</h2>
+          <div class="grid grid-kpi" id="kpis">
+            <article class="card kpi" data-kpi="revenue">
+              <div class="kpi-top"><h3 class="kpi-label">Revenue</h3><span class="kpi-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-dollar"></use></svg></span></div>
+              <p class="kpi-value" data-value>&nbsp;</p>
+              <div class="kpi-bottom"><p class="kpi-compare" data-compare>&nbsp;</p><span data-spark></span></div>
+            </article>
+            <article class="card kpi" data-kpi="orders">
+              <div class="kpi-top"><h3 class="kpi-label">Orders</h3><span class="kpi-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-cart"></use></svg></span></div>
+              <p class="kpi-value" data-value>&nbsp;</p>
+              <div class="kpi-bottom"><p class="kpi-compare" data-compare>&nbsp;</p><span data-spark></span></div>
+            </article>
+            <article class="card kpi" data-kpi="customers">
+              <div class="kpi-top"><h3 class="kpi-label">New customers</h3><span class="kpi-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-users"></use></svg></span></div>
+              <p class="kpi-value" data-value>&nbsp;</p>
+              <div class="kpi-bottom"><p class="kpi-compare" data-compare>&nbsp;</p><span data-spark></span></div>
+            </article>
+            <article class="card kpi" data-kpi="conversion">
+              <div class="kpi-top"><h3 class="kpi-label">Conversion rate</h3><span class="kpi-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-percent"></use></svg></span></div>
+              <p class="kpi-value" data-value>&nbsp;</p>
+              <div class="kpi-bottom"><p class="kpi-compare" data-compare>&nbsp;</p><span data-spark></span></div>
+            </article>
+          </div>
+        </section>
+
+        <div class="grid grid-2-1">
+          <section class="card" aria-labelledby="revenue-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="revenue-title">Revenue</h2>
+                <p class="card-subtitle" id="revenue-subtitle">Compared with the previous period</p>
+              </div>
+              <ul class="legend">
+                <li><span class="chart-key series-1"></span>This period</li>
+                <li><span class="chart-key series-muted is-dashed"></span>Previous period</li>
+              </ul>
+            </div>
+            <div class="card-body">
+              <div id="revenue-chart"></div>
+              <details class="chart-table">
+                <summary>Show revenue as a table</summary>
+                <div class="table-wrap" id="revenue-table"></div>
+              </details>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="channel-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="channel-title">Orders by channel</h2>
+                <p class="card-subtitle">Share of orders in this period</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="channel-chart"></div>
+              <ul class="legend-table" id="channel-legend"></ul>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid grid-1-2">
+          <section class="card" aria-labelledby="orders-chart-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="orders-chart-title">Orders</h2>
+                <p class="card-subtitle" id="orders-chart-subtitle">Orders per day</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="orders-chart"></div>
+              <details class="chart-table">
+                <summary>Show orders as a table</summary>
+                <div class="table-wrap" id="orders-table"></div>
+              </details>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="recent-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="recent-title">Recent orders</h2>
+                <p class="card-subtitle">The latest orders across all channels</p>
+              </div>
+              <a class="button button-secondary button-sm" href="orders.html">View all</a>
+            </div>
+            <div class="card-body">
+              <section class="table-wrap" tabindex="0" aria-label="Recent orders table">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Order</th>
+                      <th scope="col">Customer</th>
+                      <th scope="col">Date</th>
+                      <th scope="col">Status</th>
+                      <th scope="col" class="num">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-orders">
+                    <tr><td colspan="5" class="table-empty">Loading orders</td></tr>
+                  </tbody>
+                </table>
+              </section>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid grid-1-1">
+          <section class="card" aria-labelledby="top-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="top-title">Top products</h2>
+                <p class="card-subtitle">By units sold this year</p>
+              </div>
+              <a class="button button-ghost button-sm" href="products.html">All products</a>
+            </div>
+            <div class="card-body">
+              <ol class="rank-list" id="top-products"></ol>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="goals-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="goals-title">December goals</h2>
+                <p class="card-subtitle">Progress towards this month's targets</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <ul class="goal-list" id="goals"></ul>
+            </div>
+          </section>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <p>&copy; 2026 Orbit Admin. All data on this demo is fictional.</p>
+        <p>Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a></p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
