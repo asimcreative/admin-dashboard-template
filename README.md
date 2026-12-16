@@ -122,6 +122,10 @@ To add a page, copy `orders.html`, change the `<main>` content and the `aria-cur
 
 Change `locale` and `currency` in `data/app.json` (for example `"en-PK"` and `"PKR"`) and every amount and date follows. All names, emails and figures in the demo data are fictional.
 
+### Remove the demo notices
+
+`login.html`, `register.html` and `settings.html` start with a `<p class="demo-banner">` notice saying the forms do not send any data, and the sign-in and register pages carry `<meta name="robots" content="noindex">`, so nobody mistakes the live demo for a real sign-in page. Remove both when you connect the forms to your backend. The demo forms never post anywhere: the scripts cancel the submit, and the password forms use `method="post"` so a password never ends up in a URL.
+
 ### Remove the credit
 
 The footer says "Built by Muhammad Asim Saleem" with a link. You are free to remove it or replace it with your own. The MIT license only asks you to keep the license notice in the source.

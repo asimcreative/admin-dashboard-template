@@ -209,3 +209,38 @@ test('no tool or vendor names that do not belong in the template', () => {
   const hits = textual.filter((f) => pattern.test(read(f))).map((f) => relative(root, join(root, f)));
   assert.deepEqual(hits, []);
 });
+
+// Realistic sign-in pages on a shared host can be mistaken for phishing, so
+// every page with a password field says plainly that it is a demo, the sign-in
+// and register pages stay out of search results, and no form posts anywhere.
+test('pages with a password field show the demo banner; login and register are noindex', () => {
+  const withPassword = htmlFiles.filter((f) => /type="password"/.test(read(f)));
+  assert.deepEqual([...withPassword].sort(), ['login.html', 'register.html', 'settings.html']);
+  for (const file of htmlFiles) {
+    const html = read(file);
+    if (withPassword.includes(file)) {
+      const banner = html.match(/<body>\s*<p class="demo-banner" role="note">([^<]+)<\/p>/);
+      assert.ok(banner, `${file}: demo banner must be the first element in <body>`);
+      assert.match(banner[1], /^Demo page\. (This form does|These forms do) not send any data\.$/, `${file}: banner text`);
+    }
+    if (file === '404.html') continue; // error page, noindex on purpose
+    const noindex = /<meta name="robots" content="noindex">/.test(html);
+    assert.equal(noindex, ['login.html', 'register.html'].includes(file), `${file}: noindex only on login and register`);
+  }
+  assert.match(read('assets/css/app.css'), /\.demo-banner\s*\{/);
+});
+
+test('password forms post nowhere: no action, POST method, submit cancelled by attachValidation', () => {
+  assert.match(read('assets/js/form-ui.js'), /form\.addEventListener\('submit', \(event\) => \{\s*event\.preventDefault\(\);/);
+  const scripts = jsFiles.map((f) => read(f)).join('\n');
+  for (const file of ['login.html', 'register.html', 'settings.html']) {
+    for (const form of read(file).match(/<form\b[^>]*>[\s\S]*?<\/form>/g)) {
+      if (!/type="password"/.test(form)) continue;
+      const tag = form.match(/<form\b[^>]*>/)[0];
+      const id = tag.match(/\bid="([^"]+)"/)[1];
+      assert.doesNotMatch(tag, /\baction=/, `${file}#${id}: password form must not have an action`);
+      assert.match(tag, /\bmethod="post"/, `${file}#${id}: POST keeps passwords out of the URL even without JavaScript`);
+      assert.match(scripts, new RegExp(`getElementById\\('${id}'\\)`), `${file}#${id}: no script picks up this form`);
+    }
+  }
+});

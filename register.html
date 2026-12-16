@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Create an account · Orbit Admin</title>
   <meta name="description" content="Registration page for the Orbit Admin dashboard template, with a password strength meter and accessible validation.">
+  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/app.css">
@@ -14,6 +15,7 @@
   <script type="module" src="assets/js/pages/register.js"></script>
 </head>
 <body>
+  <p class="demo-banner" role="note">Demo page. This form does not send any data.</p>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="auth">
     <div class="auth-pane">
@@ -31,7 +33,7 @@
         <div class="auth-card">
           <h1>Create your account</h1>
           <p class="auth-lead">Free for small teams. No card needed.</p>
-          <form class="form-stack" id="register-form" novalidate>
+          <form class="form-stack" id="register-form" method="post" novalidate>
             <div class="field">
               <label for="register-name">Full name</label>
               <input class="input" id="register-name" name="name" type="text" autocomplete="name">

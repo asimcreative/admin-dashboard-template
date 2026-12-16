@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign in · Orbit Admin</title>
   <meta name="description" content="Sign in page for the Orbit Admin dashboard template, with accessible validation and a password visibility toggle.">
+  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/app.css">
@@ -14,6 +15,7 @@
   <script type="module" src="assets/js/pages/login.js"></script>
 </head>
 <body>
+  <p class="demo-banner" role="note">Demo page. This form does not send any data.</p>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="auth">
     <div class="auth-pane">
@@ -31,7 +33,7 @@
         <div class="auth-card">
           <h1>Welcome back</h1>
           <p class="auth-lead">Sign in to manage orders, products and invoices.</p>
-          <form class="form-stack" id="login-form" novalidate>
+          <form class="form-stack" id="login-form" method="post" novalidate>
             <div class="field">
               <label for="login-email">Email</label>
               <input class="input" id="login-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
