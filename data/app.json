@@ -1,0 +1,10 @@
+{
+  "storeName": "Orbit Store",
+  "locale": "en-US",
+  "currency": "USD",
+  "user": {
+    "name": "Hira Qureshi",
+    "role": "Store admin",
+    "email": "hira@example.com"
+  }
+}
