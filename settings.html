@@ -13,6 +13,7 @@
   <script type="module" src="assets/js/pages/settings.js"></script>
 </head>
 <body>
+  <p class="demo-banner" role="note">Demo page. These forms do not send any data.</p>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="Sidebar">
@@ -228,7 +229,7 @@
               <p class="card-subtitle">Change your password and protect your account.</p>
             </div>
           </div>
-          <form class="card-body form-stack" id="password-form" novalidate>
+          <form class="card-body form-stack" id="password-form" method="post" novalidate>
             <div class="field">
               <label for="current-password">Current password <span class="required">*</span></label>
               <div class="input-group">

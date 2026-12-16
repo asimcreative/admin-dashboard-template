@@ -3,6 +3,17 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Security
+
+- Realistic sign-in pages on a shared `github.io` host can be mistaken for phishing (a browser safety filter flagged the host). `login.html`, `register.html` and `settings.html`, the pages with a password field, now start with a visible "Demo page. This form does not send any data." banner ("These forms" on settings), styled by `.demo-banner` in `app.css`. The sign-in and register pages also get `<meta name="robots" content="noindex">`.
+- The three password forms now use `method="post"`, so if the scripts ever fail to load, a password is never put in the page URL. With the scripts loaded, the submit is cancelled as before.
+
+### Changed
+
+- New tests check the banner, the `noindex` tags, and that each password form has no `action`, uses POST and is handled by a page script. The README explains how to remove the demo notices.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
