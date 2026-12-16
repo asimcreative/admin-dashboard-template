@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account · Orbit Admin</title>
+  <meta name="description" content="Registration page for the Orbit Admin dashboard template, with a password strength meter and accessible validation.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <script src="assets/js/theme-init.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/pages/register.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="auth">
+    <div class="auth-pane">
+      <header class="auth-header">
+        <a class="auth-brand" href="index.html">
+          <img src="assets/img/favicon.svg" alt="" width="32" height="32">
+          Orbit Admin
+        </a>
+        <button type="button" class="icon-button theme-toggle" data-action="toggle-theme" aria-label="Switch theme">
+          <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-moon"></use></svg>
+        </button>
+      </header>
+      <main id="main" class="auth-main" tabindex="-1">
+        <div class="auth-card">
+          <h1>Create your account</h1>
+          <p class="auth-lead">Free for small teams. No card needed.</p>
+          <form class="form-stack" id="register-form" novalidate>
+            <div class="field">
+              <label for="register-name">Full name</label>
+              <input class="input" id="register-name" name="name" type="text" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="register-email">Work email</label>
+              <input class="input" id="register-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="register-store">Store name</label>
+              <input class="input" id="register-store" name="store" type="text" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="register-password">Password</label>
+              <div class="input-group">
+                <input class="input" id="register-password" name="password" type="password" autocomplete="new-password" aria-describedby="register-strength-text">
+                <button type="button" class="icon-button" data-toggle-password="register-password" aria-label="Show password">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-eye"></use></svg>
+                </button>
+              </div>
+              <div class="strength" data-score="0" id="register-strength" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <p class="hint" id="register-strength-text">Use 12 or more characters with a mix of letters, numbers and symbols.</p>
+            </div>
+            <div class="field">
+              <label for="register-confirm">Confirm password</label>
+              <input class="input" id="register-confirm" name="confirm" type="password" autocomplete="new-password">
+            </div>
+            <label class="checkbox"><input type="checkbox" id="register-terms" name="terms" data-label="Terms">I agree to the terms of service and privacy policy</label>
+            <button type="submit" class="button button-block">Create account</button>
+          </form>
+          <div class="auth-success" id="register-success" tabindex="-1" hidden>
+            <p class="auth-success-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-check-circle"></use></svg>Account created (demo)</p>
+            <p>Nothing was sent anywhere. In your app, this is where you would call your registration API and send a confirmation email.</p>
+            <p><a class="button" href="index.html">Go to the dashboard</a></p>
+          </div>
+          <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+        </div>
+      </main>
+      <footer class="auth-footer">
+        <p>&copy; 2026 Orbit Admin. Demo pages, no data is sent.</p>
+        <p>Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a></p>
+      </footer>
+    </div>
+    <aside class="auth-art" aria-label="About Orbit Admin">
+      <div class="orbit orbit-1" aria-hidden="true"></div>
+      <div class="orbit orbit-2" aria-hidden="true"></div>
+      <div class="orbit orbit-3" aria-hidden="true"></div>
+      <div class="planet" aria-hidden="true"></div>
+      <div class="glass art-card art-card-revenue" aria-hidden="true">
+        <p class="art-label">Revenue, 30 days</p>
+        <p class="art-value">$129.4K</p>
+        <p class="art-trend">+16.9%</p>
+        <svg viewBox="0 0 180 44" fill="none"><path d="M2 36 L20 30 L38 33 L56 22 L74 26 L92 14 L110 20 L128 9 L146 15 L164 6 L178 8" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="glass art-card art-card-orders" aria-hidden="true">
+        <span class="art-ring"></span>
+        <span><span class="art-label">Monthly goal</span><br><strong class="art-value">68%</strong></span>
+      </div>
+      <div class="art-copy">
+        <h2>Set up your store in minutes, not days.</h2>
+        <ul>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-check-circle"></use></svg>Charts drawn with plain SVG, no chart library</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-check-circle"></use></svg>Accessible forms with clear error messages</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-check-circle"></use></svg>Light and dark themes that remember your choice</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Orbit Admin</title>
+  <meta name="description" content="Sign in page for the Orbit Admin dashboard template, with accessible validation and a password visibility toggle.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <script src="assets/js/theme-init.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/pages/login.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="auth">
+    <div class="auth-pane">
+      <header class="auth-header">
+        <a class="auth-brand" href="index.html">
+          <img src="assets/img/favicon.svg" alt="" width="32" height="32">
+          Orbit Admin
+        </a>
+        <button type="button" class="icon-button theme-toggle" data-action="toggle-theme" aria-label="Switch theme">
+          <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-moon"></use></svg>
+        </button>
+      </header>
+      <main id="main" class="auth-main" tabindex="-1">
+        <div class="auth-card">
+          <h1>Welcome back</h1>
+          <p class="auth-lead">Sign in to manage orders, products and invoices.</p>
+          <form class="form-stack" id="login-form" novalidate>
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input class="input" id="login-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <div class="input-group">
+                <input class="input" id="login-password" name="password" type="password" autocomplete="current-password">
+                <button type="button" class="icon-button" data-toggle-password="login-password" aria-label="Show password">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-eye"></use></svg>
+                </button>
+              </div>
+            </div>
+            <div class="auth-row">
+              <label class="checkbox"><input type="checkbox" name="remember" checked>Keep me signed in</label>
+              <a href="#forgot" data-demo="Demo: a password reset email would be sent here. Connect this link to your own flow.">Forgot password?</a>
+            </div>
+            <button type="submit" class="button button-block">Sign in</button>
+            <p class="auth-divider">or</p>
+            <button type="button" class="button button-secondary button-block" id="fill-demo">Fill in the demo account</button>
+          </form>
+          <div class="auth-success" id="login-success" tabindex="-1" hidden>
+            <p class="auth-success-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-check-circle"></use></svg>Signed in (demo)</p>
+            <p>This template has no backend, so nothing was sent. In your app, this is where you would call your sign-in API.</p>
+            <p><a class="button" href="index.html">Continue to the dashboard</a></p>
+          </div>
+          <p class="auth-switch">New to Orbit? <a href="register.html">Create an account</a></p>
+        </div>
+      </main>
+      <footer class="auth-footer">
+        <p>&copy; 2026 Orbit Admin. Demo pages, no data is sent.</p>
+        <p>Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a></p>
+      </footer>
+    </div>
+    <aside class="auth-art" aria-label="About Orbit Admin">
+      <div class="orbit orbit-1" aria-hidden="true"></div>
+      <div class="orbit orbit-2" aria-hidden="true"></div>
+      <div class="orbit orbit-3" aria-hidden="true"></div>
+      <div class="planet" aria-hidden="true"></div>
+      <div class="glass art-card art-card-revenue" aria-hidden="true">
+        <p class="art-label">Revenue, 30 days</p>
+        <p class="art-value">$129.4K</p>
+        <p class="art-trend">+16.9%</p>
+        <svg viewBox="0 0 180 44" fill="none"><path d="M2 36 L20 30 L38 33 L56 22 L74 26 L92 14 L110 20 L128 9 L146 15 L164 6 L178 8" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="glass art-card art-card-orders" aria-hidden="true">
+        <span class="art-ring"></span>
+        <span><span class="art-label">Monthly goal</span><br><strong class="art-value">68%</strong></span>
+      </div>
+      <div class="art-copy">
+        <h2>Run your store from one calm, fast dashboard.</h2>
+        <ul>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-check-circle"></use></svg>Charts drawn with plain SVG, no chart library</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-check-circle"></use></svg>Accessible forms with clear error messages</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-check-circle"></use></svg>Light and dark themes that remember your choice</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

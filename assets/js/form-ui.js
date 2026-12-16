@@ -41,8 +41,10 @@ function showError(field, message) {
   else field.removeAttribute('aria-invalid');
 }
 
+// Name used in the error summary: data-label wins, then the <label>, then the field name.
 function labelText(form, field) {
-  const label = form.querySelector(`label[for="${field.id}"]`);
+  if (field.dataset.label) return field.dataset.label;
+  const label = form.querySelector(`label[for="${field.id}"]`) || field.closest('label');
   return label ? label.textContent.replace('*', '').trim() : field.name;
 }
 
