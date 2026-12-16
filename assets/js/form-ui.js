@@ -25,7 +25,8 @@ function errorFor(field) {
     el = document.createElement('p');
     el.className = 'field-error';
     el.id = id;
-    (field.closest('.field, .checkbox') || field).after(el);
+    // Directly after the control (or its wrapper), so it sits inside the field.
+    (field.closest('.input-group, .input-search, .checkbox') || field).after(el);
   }
   const describedBy = new Set((field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
   describedBy.add(id);

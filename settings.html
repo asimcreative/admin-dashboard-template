@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Orbit Admin</title>
+  <meta name="description" content="Account settings with profile, notification, security and appearance forms, all with accessible validation.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/theme-init.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/pages/settings.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand">
+        <a class="brand-link" href="index.html">
+          <img class="brand-mark" src="assets/img/favicon.svg" alt="" width="36" height="36">
+          <span class="brand-name">Orbit Admin</span>
+        </a>
+        <button type="button" class="icon-button sidebar-close" data-action="close-drawer" aria-label="Close navigation"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-x"></use></svg></button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main">
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-overview">Overview</p>
+          <ul class="nav-list" aria-labelledby="nav-overview">
+            <li><a class="nav-link" href="index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-grid"></use></svg><span class="nav-label">Dashboard</span></a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-commerce">Commerce</p>
+          <ul class="nav-list" aria-labelledby="nav-commerce">
+            <li><a class="nav-link" href="orders.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-cart"></use></svg><span class="nav-label">Orders</span><span class="nav-count">7<span class="visually-hidden"> pending</span></span></a></li>
+            <li><a class="nav-link" href="products.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-box"></use></svg><span class="nav-label">Products</span></a></li>
+            <li><a class="nav-link" href="customer.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-users"></use></svg><span class="nav-label">Customers</span></a></li>
+            <li><a class="nav-link" href="invoices.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-file"></use></svg><span class="nav-label">Invoices</span></a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-account">Account</p>
+          <ul class="nav-list" aria-labelledby="nav-account">
+            <li><a class="nav-link" href="settings.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-settings"></use></svg><span class="nav-label">Settings</span></a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-pages">Pages</p>
+          <ul class="nav-list" aria-labelledby="nav-pages">
+            <li><a class="nav-link" href="login.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-login"></use></svg><span class="nav-label">Sign in</span></a></li>
+            <li><a class="nav-link" href="register.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-user-plus"></use></svg><span class="nav-label">Register</span></a></li>
+            <li><a class="nav-link" href="404.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-alert"></use></svg><span class="nav-label">Error 404</span></a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="sidebar-card">
+        <p><strong>Orbit Admin 1.0</strong></p>
+        <p>A free dashboard template in plain HTML, CSS and JavaScript.</p>
+        <a href="https://github.com/asimcreative/admin-dashboard-template">Get the source</a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" class="icon-button" data-action="toggle-sidebar" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse sidebar"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-menu"></use></svg></button>
+        <form class="topbar-search" role="search" action="orders.html" aria-label="Site search">
+          <label class="visually-hidden" for="global-search">Search orders</label>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-search"></use></svg>
+          <input class="topbar-search-input" id="global-search" name="q" type="search" placeholder="Search" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+          <button type="submit" class="visually-hidden">Search</button>
+        </form>
+        <div class="topbar-actions">
+          <button type="button" class="icon-button theme-toggle" data-action="toggle-theme" aria-label="Switch theme">
+            <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-sun"></use></svg>
+            <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-moon"></use></svg>
+          </button>
+          <div class="menu">
+            <button type="button" class="icon-button" data-menu-button aria-controls="notifications-panel" aria-expanded="false" aria-label="Notifications">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-bell"></use></svg>
+              <span class="badge-dot" aria-hidden="true" hidden></span>
+            </button>
+            <div class="menu-panel" id="notifications-panel" hidden>
+              <div class="menu-panel-header">
+                <p><strong>Notifications</strong></p>
+                <button type="button" class="link-button" data-action="mark-all-read">Mark all as read</button>
+              </div>
+              <ul class="notification-list" id="notification-list">
+                <li class="notification"><span class="notification-meta">Loading notifications</span></li>
+              </ul>
+              <div class="menu-panel-footer"><a href="orders.html">View all orders</a></div>
+            </div>
+          </div>
+          <div class="menu">
+            <button type="button" class="profile-button" data-menu-button aria-controls="profile-panel" aria-expanded="false" aria-label="Account menu for Hira Qureshi">
+              <span class="avatar avatar-sm" aria-hidden="true">HQ</span>
+              <span class="profile-text">
+                <span class="profile-name">Hira Qureshi</span>
+                <span class="profile-role">Store admin</span>
+              </span>
+              <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chevron-down"></use></svg>
+            </button>
+            <div class="menu-panel profile-panel" id="profile-panel" hidden>
+              <ul>
+                <li><a class="menu-item" href="settings.html#profile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-user"></use></svg>My profile</a></li>
+                <li><a class="menu-item" href="settings.html#notifications"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-bell"></use></svg>Notification settings</a></li>
+                <li><a class="menu-item" href="invoices.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-file"></use></svg>Billing</a></li>
+                <li class="menu-divider"><a class="menu-item" href="login.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-logout"></use></svg>Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="content" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="settings.html" aria-current="page">Settings</a></li>
+              </ol>
+            </nav>
+            <h1>Settings</h1>
+            <p class="page-subtitle">Manage your profile, notifications, security and how the dashboard looks.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Settings sections" hidden>
+          <button type="button" class="tab" role="tab" id="tab-profile" aria-controls="profile" aria-selected="true">Profile</button>
+          <button type="button" class="tab" role="tab" id="tab-notifications" aria-controls="notifications" aria-selected="false" tabindex="-1">Notifications</button>
+          <button type="button" class="tab" role="tab" id="tab-security" aria-controls="security" aria-selected="false" tabindex="-1">Security</button>
+          <button type="button" class="tab" role="tab" id="tab-appearance" aria-controls="appearance" aria-selected="false" tabindex="-1">Appearance</button>
+        </div>
+
+        <section class="card settings-panel" id="profile" aria-labelledby="profile-heading">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="profile-heading">Profile</h2>
+              <p class="card-subtitle">This is how other team members see you. Fields marked <span class="required">*</span> are required.</p>
+            </div>
+          </div>
+          <form class="card-body form-stack" id="profile-form" novalidate>
+            <div class="profile-row">
+              <span class="avatar avatar-lg" aria-hidden="true">HQ</span>
+              <div>
+                <p class="label">Profile photo</p>
+                <p class="hint">Initials are shown until you upload a photo. JPG or PNG, up to 2 MB.</p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="first-name">First name <span class="required">*</span></label>
+                <input class="input" id="first-name" name="firstName" type="text" autocomplete="given-name" value="Hira">
+              </div>
+              <div class="field">
+                <label for="last-name">Last name <span class="required">*</span></label>
+                <input class="input" id="last-name" name="lastName" type="text" autocomplete="family-name" value="Qureshi">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="profile-email">Email <span class="required">*</span></label>
+                <input class="input" id="profile-email" name="email" type="email" autocomplete="email" value="hira@example.com">
+              </div>
+              <div class="field">
+                <label for="username">Username <span class="required">*</span></label>
+                <input class="input" id="username" name="username" type="text" autocomplete="username" value="hira.q" aria-describedby="username-hint">
+                <p class="hint" id="username-hint">3 to 20 characters: lowercase letters, numbers, dots and underscores.</p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="website">Website</label>
+                <input class="input" id="website" name="website" type="url" inputmode="url" placeholder="https://www.example.com" autocomplete="url">
+              </div>
+              <div class="field">
+                <label for="timezone">Time zone</label>
+                <select class="select" id="timezone" name="timezone">
+                  <option value="UTC">UTC</option>
+                  <option value="Asia/Karachi" selected>Asia/Karachi (UTC+5)</option>
+                  <option value="Asia/Dubai">Asia/Dubai (UTC+4)</option>
+                  <option value="Europe/London">Europe/London (UTC+0)</option>
+                  <option value="Europe/Berlin">Europe/Berlin (UTC+1)</option>
+                  <option value="America/New_York">America/New_York (UTC-5)</option>
+                  <option value="America/Los_Angeles">America/Los_Angeles (UTC-8)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bio">Bio</label>
+              <textarea class="textarea" id="bio" name="bio" rows="4" aria-describedby="bio-count">Runs operations for Orbit Store. Happy to help with orders and suppliers.</textarea>
+              <p class="hint" id="bio-count" aria-live="polite">&nbsp;</p>
+            </div>
+            <div class="form-actions">
+              <button type="reset" class="button button-secondary">Reset</button>
+              <button type="submit" class="button">Save profile</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card settings-panel" id="notifications" aria-labelledby="notifications-heading">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="notifications-heading">Notifications</h2>
+              <p class="card-subtitle">Choose what we email you about.</p>
+            </div>
+          </div>
+          <form class="card-body" id="notifications-form" novalidate>
+            <fieldset class="switch-group">
+              <legend class="label">Email me when</legend>
+              <label class="switch"><span class="switch-text">A new order is placed<small>One email per order.</small></span><input type="checkbox" name="newOrder" checked></label>
+              <label class="switch"><span class="switch-text">Stock runs low<small>When a product drops below 10 units.</small></span><input type="checkbox" name="lowStock" checked></label>
+              <label class="switch"><span class="switch-text">An invoice becomes overdue<small>A reminder on the day after the due date.</small></span><input type="checkbox" name="overdue" checked></label>
+              <label class="switch"><span class="switch-text">Weekly summary<small>Sales, top products and new customers every Monday.</small></span><input type="checkbox" name="weekly"></label>
+              <label class="switch"><span class="switch-text">Product news and tips<small>At most once a month.</small></span><input type="checkbox" name="news"></label>
+            </fieldset>
+            <div class="form-actions">
+              <button type="submit" class="button">Save preferences</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card settings-panel" id="security" aria-labelledby="security-heading">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="security-heading">Security</h2>
+              <p class="card-subtitle">Change your password and protect your account.</p>
+            </div>
+          </div>
+          <form class="card-body form-stack" id="password-form" novalidate>
+            <div class="field">
+              <label for="current-password">Current password <span class="required">*</span></label>
+              <div class="input-group">
+                <input class="input" id="current-password" name="currentPassword" type="password" autocomplete="current-password">
+                <button type="button" class="icon-button" data-toggle-password="current-password" aria-label="Show password">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-eye"></use></svg>
+                </button>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="new-password">New password <span class="required">*</span></label>
+                <div class="input-group">
+                  <input class="input" id="new-password" name="newPassword" type="password" autocomplete="new-password" aria-describedby="strength-text">
+                  <button type="button" class="icon-button" data-toggle-password="new-password" aria-label="Show password">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-eye"></use></svg>
+                  </button>
+                </div>
+                <div class="strength" data-score="0" id="strength-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <p class="hint" id="strength-text">Use 12 or more characters with a mix of letters, numbers and symbols.</p>
+              </div>
+              <div class="field">
+                <label for="confirm-password">Confirm new password <span class="required">*</span></label>
+                <div class="input-group">
+                  <input class="input" id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password">
+                  <button type="button" class="icon-button" data-toggle-password="confirm-password" aria-label="Show password">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-eye"></use></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <label class="switch"><span class="switch-text">Two-step verification<small>Ask for a code from an authenticator app when signing in.</small></span><input type="checkbox" name="twoStep" checked></label>
+            <div class="form-actions">
+              <button type="submit" class="button">Update password</button>
+            </div>
+          </form>
+          <div class="card-footer danger-zone">
+            <div>
+              <h3 class="danger-title">Delete account</h3>
+              <p class="hint">Permanently remove your account and all of its data. This cannot be undone.</p>
+            </div>
+            <button type="button" class="button button-danger" id="open-delete" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-trash"></use></svg>
+              Delete account
+            </button>
+          </div>
+        </section>
+
+        <section class="card settings-panel" id="appearance" aria-labelledby="appearance-heading">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="appearance-heading">Appearance</h2>
+              <p class="card-subtitle">Saved in this browser.</p>
+            </div>
+          </div>
+          <div class="card-body form-stack">
+            <fieldset class="theme-options">
+              <legend class="label">Theme</legend>
+              <label class="theme-option"><input type="radio" name="theme" value="system"><span class="theme-swatch theme-swatch-system" aria-hidden="true"></span><span>System</span></label>
+              <label class="theme-option"><input type="radio" name="theme" value="light"><span class="theme-swatch theme-swatch-light" aria-hidden="true"></span><span>Light</span></label>
+              <label class="theme-option"><input type="radio" name="theme" value="dark"><span class="theme-swatch theme-swatch-dark" aria-hidden="true"></span><span>Dark</span></label>
+            </fieldset>
+            <label class="switch"><span class="switch-text">Collapse the sidebar by default<small>Show only icons on large screens.</small></span><input type="checkbox" id="pref-collapsed"></label>
+          </div>
+        </section>
+
+        <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title">
+          <form id="delete-form" novalidate>
+            <div class="dialog-body">
+              <h2 id="delete-title">Delete your account?</h2>
+              <p class="muted">This is a demo, so nothing is deleted. In a real app this would remove the account and its data.</p>
+              <div class="field">
+                <label for="delete-confirm">Type DELETE to confirm</label>
+                <input class="input" id="delete-confirm" name="confirm" type="text" autocomplete="off">
+              </div>
+            </div>
+            <div class="dialog-actions">
+              <button type="button" class="button button-secondary" id="cancel-delete">Cancel</button>
+              <button type="submit" class="button button-danger">Delete account</button>
+            </div>
+          </form>
+        </dialog>
+      </main>
+      <footer class="app-footer">
+        <p>&copy; 2026 Orbit Admin. All data on this demo is fictional.</p>
+        <p>Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a></p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
