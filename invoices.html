@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoices · Orbit Admin</title>
+  <meta name="description" content="Invoice list with status filters and a printable invoice preview with exact totals.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/theme-init.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/pages/invoices.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand">
+        <a class="brand-link" href="index.html">
+          <img class="brand-mark" src="assets/img/favicon.svg" alt="" width="36" height="36">
+          <span class="brand-name">Orbit Admin</span>
+        </a>
+        <button type="button" class="icon-button sidebar-close" data-action="close-drawer" aria-label="Close navigation"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-x"></use></svg></button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main">
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-overview">Overview</p>
+          <ul class="nav-list" aria-labelledby="nav-overview">
+            <li><a class="nav-link" href="index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-grid"></use></svg><span class="nav-label">Dashboard</span></a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-commerce">Commerce</p>
+          <ul class="nav-list" aria-labelledby="nav-commerce">
+            <li><a class="nav-link" href="orders.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-cart"></use></svg><span class="nav-label">Orders</span><span class="nav-count">7<span class="visually-hidden"> pending</span></span></a></li>
+            <li><a class="nav-link" href="products.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-box"></use></svg><span class="nav-label">Products</span></a></li>
+            <li><a class="nav-link" href="customer.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-users"></use></svg><span class="nav-label">Customers</span></a></li>
+            <li><a class="nav-link" href="invoices.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-file"></use></svg><span class="nav-label">Invoices</span></a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-account">Account</p>
+          <ul class="nav-list" aria-labelledby="nav-account">
+            <li><a class="nav-link" href="settings.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-settings"></use></svg><span class="nav-label">Settings</span></a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <p class="nav-heading" id="nav-pages">Pages</p>
+          <ul class="nav-list" aria-labelledby="nav-pages">
+            <li><a class="nav-link" href="login.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-login"></use></svg><span class="nav-label">Sign in</span></a></li>
+            <li><a class="nav-link" href="register.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-user-plus"></use></svg><span class="nav-label">Register</span></a></li>
+            <li><a class="nav-link" href="404.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-alert"></use></svg><span class="nav-label">Error 404</span></a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="sidebar-card">
+        <p><strong>Orbit Admin 1.0</strong></p>
+        <p>A free dashboard template in plain HTML, CSS and JavaScript.</p>
+        <a href="https://github.com/asimcreative/admin-dashboard-template">Get the source</a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" class="icon-button" data-action="toggle-sidebar" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse sidebar"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-menu"></use></svg></button>
+        <form class="topbar-search" role="search" action="orders.html" aria-label="Site search">
+          <label class="visually-hidden" for="global-search">Search orders</label>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-search"></use></svg>
+          <input class="topbar-search-input" id="global-search" name="q" type="search" placeholder="Search" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+          <button type="submit" class="visually-hidden">Search</button>
+        </form>
+        <div class="topbar-actions">
+          <button type="button" class="icon-button theme-toggle" data-action="toggle-theme" aria-label="Switch theme">
+            <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-sun"></use></svg>
+            <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-moon"></use></svg>
+          </button>
+          <div class="menu">
+            <button type="button" class="icon-button" data-menu-button aria-controls="notifications-panel" aria-expanded="false" aria-label="Notifications">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-bell"></use></svg>
+              <span class="badge-dot" aria-hidden="true" hidden></span>
+            </button>
+            <div class="menu-panel" id="notifications-panel" hidden>
+              <div class="menu-panel-header">
+                <p><strong>Notifications</strong></p>
+                <button type="button" class="link-button" data-action="mark-all-read">Mark all as read</button>
+              </div>
+              <ul class="notification-list" id="notification-list">
+                <li class="notification"><span class="notification-meta">Loading notifications</span></li>
+              </ul>
+              <div class="menu-panel-footer"><a href="orders.html">View all orders</a></div>
+            </div>
+          </div>
+          <div class="menu">
+            <button type="button" class="profile-button" data-menu-button aria-controls="profile-panel" aria-expanded="false" aria-label="Account menu for Hira Qureshi">
+              <span class="avatar avatar-sm" aria-hidden="true">HQ</span>
+              <span class="profile-text">
+                <span class="profile-name">Hira Qureshi</span>
+                <span class="profile-role">Store admin</span>
+              </span>
+              <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chevron-down"></use></svg>
+            </button>
+            <div class="menu-panel profile-panel" id="profile-panel" hidden>
+              <ul>
+                <li><a class="menu-item" href="settings.html#profile"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-user"></use></svg>My profile</a></li>
+                <li><a class="menu-item" href="settings.html#notifications"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-bell"></use></svg>Notification settings</a></li>
+                <li><a class="menu-item" href="invoices.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-file"></use></svg>Billing</a></li>
+                <li class="menu-divider"><a class="menu-item" href="login.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-logout"></use></svg>Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="content" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="invoices.html" aria-current="page">Invoices</a></li>
+              </ol>
+            </nav>
+            <h1>Invoices</h1>
+            <p class="page-subtitle">Track what has been billed, paid and what is still outstanding.</p>
+          </div>
+          <div class="page-actions">
+            <a class="button" href="#new-invoice" data-demo="Demo: creating invoices needs a backend. Connect this button to your own form.">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-plus"></use></svg>
+              New invoice
+            </a>
+          </div>
+        </div>
+
+        <noscript><p class="noscript-note">Invoices are filled from data/invoices.json with JavaScript. Turn JavaScript on to see them.</p></noscript>
+
+        <section aria-labelledby="billing-heading">
+          <h2 class="visually-hidden" id="billing-heading">Billing summary</h2>
+          <div class="grid grid-kpi">
+            <article class="card kpi"><h3 class="kpi-label">Outstanding</h3><p class="kpi-value" data-stat="outstanding">&nbsp;</p><p class="kpi-compare" data-stat-note="outstanding">&nbsp;</p></article>
+            <article class="card kpi"><h3 class="kpi-label">Overdue</h3><p class="kpi-value" data-stat="overdue">&nbsp;</p><p class="kpi-compare" data-stat-note="overdue">&nbsp;</p></article>
+            <article class="card kpi"><h3 class="kpi-label">Paid</h3><p class="kpi-value" data-stat="paid">&nbsp;</p><p class="kpi-compare" data-stat-note="paid">&nbsp;</p></article>
+          </div>
+        </section>
+
+        <div class="grid invoice-layout">
+          <section class="card" aria-labelledby="invoice-list-title">
+            <div class="card-header">
+              <h2 class="card-title" id="invoice-list-title">All invoices</h2>
+            </div>
+            <div class="card-body">
+              <div class="filter-chips" role="group" aria-label="Filter by status" id="invoice-filters">
+                <button type="button" class="chip" data-status="all" aria-pressed="true">All</button>
+                <button type="button" class="chip" data-status="paid" aria-pressed="false">Paid</button>
+                <button type="button" class="chip" data-status="sent" aria-pressed="false">Sent</button>
+                <button type="button" class="chip" data-status="overdue" aria-pressed="false">Overdue</button>
+                <button type="button" class="chip" data-status="draft" aria-pressed="false">Draft</button>
+              </div>
+              <ul class="invoice-list" id="invoice-list"></ul>
+            </div>
+          </section>
+
+          <section class="card invoice-preview" aria-labelledby="invoice-title" id="invoice-preview">
+            <div class="invoice-toolbar no-print">
+              <p class="muted">Preview</p>
+              <div class="page-actions">
+                <button type="button" class="button button-secondary button-sm" id="print-invoice">
+                  <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-printer"></use></svg>
+                  Print or save as PDF
+                </button>
+                <button type="button" class="button button-sm" id="mark-paid">Mark as paid</button>
+              </div>
+            </div>
+            <article class="invoice-doc" id="invoice-doc">
+              <header class="invoice-head">
+                <div class="invoice-brand">
+                  <img src="assets/img/favicon.svg" alt="" width="40" height="40">
+                  <div>
+                    <p class="invoice-brand-name">Orbit Store</p>
+                    <p class="muted">12 Harbour Lane, Example City</p>
+                  </div>
+                </div>
+                <div class="invoice-meta">
+                  <h2 id="invoice-title">Invoice</h2>
+                  <p id="invoice-status"></p>
+                </div>
+              </header>
+              <div class="invoice-parties">
+                <div>
+                  <h3 class="invoice-label">Bill to</h3>
+                  <address id="invoice-bill-to">&nbsp;</address>
+                </div>
+                <dl class="dl-grid invoice-dates" id="invoice-dates"></dl>
+              </div>
+              <div class="table-wrap">
+                <table class="table invoice-table">
+                  <caption class="visually-hidden">Invoice items</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Description</th>
+                      <th scope="col" class="num">Qty</th>
+                      <th scope="col" class="num">Unit price</th>
+                      <th scope="col" class="num">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="invoice-items"></tbody>
+                </table>
+              </div>
+              <dl class="invoice-totals" id="invoice-totals"></dl>
+              <p class="invoice-notes muted" id="invoice-notes"></p>
+            </article>
+          </section>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <p>&copy; 2026 Orbit Admin. All data on this demo is fictional.</p>
+        <p>Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a></p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

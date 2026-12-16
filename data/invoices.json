@@ -8,8 +8,8 @@
       "188 Market Street",
       "Galway, Ireland"
     ],
-    "issued": "2026-12-05",
-    "due": "2026-12-19",
+    "issued": "2026-12-15",
+    "due": "2026-12-29",
     "status": "draft",
     "taxRate": 8,
     "discount": 0,
@@ -36,8 +36,8 @@
       "112 Market Street",
       "Varna, Bulgaria"
     ],
-    "issued": "2026-11-28",
-    "due": "2026-12-12",
+    "issued": "2026-12-08",
+    "due": "2026-12-22",
     "status": "sent",
     "taxRate": 5,
     "discount": 0,
@@ -58,7 +58,7 @@
         "unitPrice": 18
       },
       {
-        "description": "Custom gift boxes",
+        "description": "Gift wrapping",
         "qty": 3,
         "unitPrice": 38
       }
@@ -74,9 +74,9 @@
       "128 Market Street",
       "Porto, Portugal"
     ],
-    "issued": "2026-11-21",
-    "due": "2026-12-05",
-    "status": "paid",
+    "issued": "2026-12-01",
+    "due": "2026-12-15",
+    "status": "sent",
     "taxRate": 5,
     "discount": 0,
     "items": [
@@ -102,8 +102,8 @@
       "114 Market Street",
       "Uppsala, Sweden"
     ],
-    "issued": "2026-11-14",
-    "due": "2026-11-28",
+    "issued": "2026-11-24",
+    "due": "2026-12-08",
     "status": "sent",
     "taxRate": 5,
     "discount": 0,
@@ -124,7 +124,7 @@
         "unitPrice": 4.5
       },
       {
-        "description": "Gift wrapping",
+        "description": "Event table styling kit",
         "qty": 3,
         "unitPrice": 4.5
       }
@@ -140,9 +140,9 @@
       "147 Market Street",
       "Rabat, Morocco"
     ],
-    "issued": "2026-11-07",
-    "due": "2026-11-21",
-    "status": "overdue",
+    "issued": "2026-11-17",
+    "due": "2026-12-01",
+    "status": "paid",
     "taxRate": 5,
     "discount": 0,
     "items": [
@@ -168,9 +168,9 @@
       "157 Market Street",
       "Islamabad, Pakistan"
     ],
-    "issued": "2026-10-31",
-    "due": "2026-11-14",
-    "status": "overdue",
+    "issued": "2026-11-10",
+    "due": "2026-11-24",
+    "status": "paid",
     "taxRate": 5,
     "discount": 0,
     "items": [
@@ -201,9 +201,9 @@
       "31 Market Street",
       "Pune, India"
     ],
-    "issued": "2026-10-24",
-    "due": "2026-11-07",
-    "status": "overdue",
+    "issued": "2026-11-03",
+    "due": "2026-11-17",
+    "status": "paid",
     "taxRate": 0,
     "discount": 25,
     "items": [
@@ -223,7 +223,7 @@
         "unitPrice": 225
       },
       {
-        "description": "Corporate notebook order",
+        "description": "Gift wrapping",
         "qty": 2,
         "unitPrice": 266
       }
@@ -239,9 +239,9 @@
       "111 Market Street",
       "Karachi, Pakistan"
     ],
-    "issued": "2026-10-17",
-    "due": "2026-10-31",
-    "status": "paid",
+    "issued": "2026-10-27",
+    "due": "2026-11-10",
+    "status": "overdue",
     "taxRate": 0,
     "discount": 25,
     "items": [
@@ -256,7 +256,7 @@
         "unitPrice": 220
       },
       {
-        "description": "Event table styling kit",
+        "description": "Gift wrapping",
         "qty": 2,
         "unitPrice": 220
       }
@@ -272,9 +272,9 @@
       "128 Market Street",
       "Lagos, Nigeria"
     ],
-    "issued": "2026-10-10",
-    "due": "2026-10-24",
-    "status": "overdue",
+    "issued": "2026-10-20",
+    "due": "2026-11-03",
+    "status": "paid",
     "taxRate": 8,
     "discount": 50,
     "items": [
@@ -310,9 +310,9 @@
       "131 Market Street",
       "Denver, United States"
     ],
-    "issued": "2026-10-03",
-    "due": "2026-10-17",
-    "status": "draft",
+    "issued": "2026-10-13",
+    "due": "2026-10-27",
+    "status": "paid",
     "taxRate": 10,
     "discount": 0,
     "items": [
@@ -338,9 +338,9 @@
       "124 Market Street",
       "Graz, Austria"
     ],
-    "issued": "2026-09-26",
-    "due": "2026-10-10",
-    "status": "sent",
+    "issued": "2026-10-06",
+    "due": "2026-10-20",
+    "status": "paid",
     "taxRate": 0,
     "discount": 0,
     "items": [
@@ -366,8 +366,8 @@
       "89 Market Street",
       "Montreal, Canada"
     ],
-    "issued": "2026-09-19",
-    "due": "2026-10-03",
+    "issued": "2026-09-29",
+    "due": "2026-10-13",
     "status": "paid",
     "taxRate": 10,
     "discount": 25,
@@ -399,8 +399,8 @@
       "216 Market Street",
       "Lyon, France"
     ],
-    "issued": "2026-09-12",
-    "due": "2026-09-26",
+    "issued": "2026-09-22",
+    "due": "2026-10-06",
     "status": "paid",
     "taxRate": 5,
     "discount": 25,
@@ -437,8 +437,8 @@
       "189 Market Street",
       "Lahore, Pakistan"
     ],
-    "issued": "2026-09-05",
-    "due": "2026-09-19",
+    "issued": "2026-09-15",
+    "due": "2026-09-29",
     "status": "paid",
     "taxRate": 0,
     "discount": 50,
