@@ -3,17 +3,13 @@ import { icon, escapeHtml, avatarHue } from '../app.js';
 import { mountLineChart, mountBarChart, mountDonutChart } from '../chart-ui.js';
 import { sparkline } from '../lib/charts.js';
 import {
-  formatCurrency, formatNumber, formatPercent, formatDate, percentChange, formatDelta, initials,
+  formatCurrency, formatNumber, formatPercent, formatDate, percentChange, formatDelta, initials, humanize,
 } from '../lib/format.js';
 
 const RANGE_TEXT = {
   '7d': { compare: 'vs previous 7 days', unit: 'Orders per day', period: 'last 7 days' },
   '30d': { compare: 'vs previous 30 days', unit: 'Orders per day', period: 'last 30 days' },
   '12m': { compare: 'vs previous 12 months', unit: 'Orders per month', period: 'last 12 months' },
-};
-
-const STATUS_LABELS = {
-  pending: 'Pending', processing: 'Processing', shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled', refunded: 'Refunded',
 };
 
 function trend(change) {
@@ -148,7 +144,7 @@ async function init() {
       <td><span class="person"><span class="avatar avatar-sm" style="--hue:${avatarHue(order.customer)}" aria-hidden="true">${escapeHtml(initials(order.customer))}</span>
         <a class="person-name" href="customer.html?id=${encodeURIComponent(order.customerId)}">${escapeHtml(order.customer)}</a></span></td>
       <td>${formatDate(order.date, { style: 'short' })}</td>
-      <td><span class="badge badge-${order.status}">${STATUS_LABELS[order.status] || order.status}</span></td>
+      <td><span class="badge badge-${order.status}">${escapeHtml(humanize(order.status))}</span></td>
       <td class="num">${money(order.total)}</td>
     </tr>`).join('');
   };

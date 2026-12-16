@@ -77,6 +77,12 @@ export function timeAgo(iso, now = new Date()) {
   return `${days} d ago`;
 }
 
+// "in-stock" -> "In stock", "cash_on_delivery" -> "Cash on delivery".
+export function humanize(slug = '') {
+  const text = String(slug).replace(/[-_]+/g, ' ').trim();
+  return text ? text[0].toUpperCase() + text.slice(1).toLowerCase() : '';
+}
+
 export function initials(name = '') {
   const parts = String(name).trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return '?';

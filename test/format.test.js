@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  formatCurrency, formatNumber, percentChange, formatDelta, formatDate, timeAgo, initials,
+  formatCurrency, formatNumber, percentChange, formatDelta, formatDate, timeAgo, initials, humanize,
 } from '../assets/js/lib/format.js';
 
 test('formatCurrency formats standard and compact amounts', () => {
@@ -54,4 +54,11 @@ test('initials takes first and last name', () => {
   assert.equal(initials('  sara  van der berg '), 'SB');
   assert.equal(initials('Zed'), 'Z');
   assert.equal(initials(''), '?');
+});
+
+test('humanize turns slugs into labels', () => {
+  assert.equal(humanize('in-stock'), 'In stock');
+  assert.equal(humanize('cash_on_delivery'), 'Cash on delivery');
+  assert.equal(humanize('PAID'), 'Paid');
+  assert.equal(humanize(''), '');
 });

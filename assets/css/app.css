@@ -1703,7 +1703,7 @@ th[aria-sort] .sort-button .icon {
   opacity: 1;
 }
 
-th[aria-sort="descending"] .sort-button .icon {
+th[aria-sort="ascending"] .sort-button .icon {
   transform: scaleY(-1);
 }
 
@@ -1865,6 +1865,30 @@ th[aria-sort="descending"] .sort-button .icon {
   padding: 14px 22px;
   border-top: 1px solid var(--border);
   background: var(--surface-2);
+}
+
+.dialog-wide {
+  width: min(620px, calc(100vw - 32px));
+}
+
+.dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.order-lines {
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.table tfoot th,
+.table tfoot td {
+  border-bottom: 0;
+  border-top: 1px solid var(--border);
+  text-align: right;
 }
 
 .empty-state {
