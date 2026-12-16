@@ -66,7 +66,8 @@ async function init() {
     document.getElementById('invoice-status').innerHTML = `<span class="badge badge-${escapeHtml(inv.state)}">${escapeHtml(humanize(inv.state))}</span>`;
     document.getElementById('invoice-bill-to').innerHTML = [inv.customer, ...inv.address, inv.email].map(escapeHtml).join('<br>');
     const dueIn = daysBetween(today, inv.due);
-    const dueNote = inv.state === 'paid' ? 'Paid' : dueIn < 0 ? `${-dueIn} days overdue` : dueIn === 0 ? 'Due today' : `Due in ${dueIn} days`;
+    const days = (n) => `${n} day${n === 1 ? '' : 's'}`;
+    const dueNote = inv.state === 'paid' ? 'Paid' : dueIn < 0 ? `${days(-dueIn)} overdue` : dueIn === 0 ? 'Due today' : `Due in ${days(dueIn)}`;
     document.getElementById('invoice-dates').innerHTML = `
       <dt>Issued</dt><dd>${formatDate(inv.issued)}</dd>
       <dt>Due</dt><dd>${formatDate(inv.due)}</dd>

@@ -2796,6 +2796,30 @@ th[aria-sort="ascending"] .sort-button .icon {
 }
 
 @media print {
+  /* Always print with the light palette, whatever theme is on screen. */
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f1f3f8;
+    --surface-3: #e8ebf3;
+    --border: #d5dae4;
+    --border-strong: #c9cfdc;
+    --text: #151a26;
+    --text-muted: #566074;
+    --text-subtle: #6b7488;
+    --primary-text: #3f37c9;
+    --success: #157f3b;
+    --success-soft: #e6f6ec;
+    --warning: #a15c07;
+    --warning-soft: #fdf3e2;
+    --danger: #c8302c;
+    --danger-soft: #fdecec;
+    --info: #0b6aa2;
+    --info-soft: #e5f2fb;
+  }
+
   .sidebar,
   .sidebar-backdrop,
   .topbar,
