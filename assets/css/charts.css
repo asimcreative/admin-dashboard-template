@@ -1,0 +1,273 @@
+/* Chart styles. Colours come from the --series-* tokens in app.css, so charts
+   follow the light and dark themes without re-rendering. */
+
+.series-1 { --c: var(--series-1); }
+.series-2 { --c: var(--series-2); }
+.series-3 { --c: var(--series-3); }
+.series-4 { --c: var(--series-4); }
+.series-5 { --c: var(--series-5); }
+.series-muted { --c: var(--series-muted); }
+
+.chart {
+  position: relative;
+  min-height: 220px;
+  border-radius: var(--radius);
+}
+
+.chart:focus-visible {
+  outline-offset: 4px;
+}
+
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-sans);
+}
+
+.chart-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart-zero {
+  stroke: var(--border-strong);
+}
+
+.chart-tick {
+  fill: var(--text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-line.is-dashed {
+  stroke-dasharray: 5 5;
+}
+
+.chart-area {
+  fill: var(--c);
+  stroke: none;
+  opacity: 0.12;
+}
+
+.chart-dot {
+  fill: var(--c);
+  stroke: var(--surface);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+.chart-dot.is-active {
+  opacity: 1;
+}
+
+.sparkline .chart-dot {
+  opacity: 1;
+  stroke-width: 1.5;
+}
+
+.sparkline .chart-area {
+  opacity: 0.16;
+}
+
+.chart-crosshair {
+  stroke: var(--text-subtle);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+.chart-bar {
+  fill: var(--c);
+  transition: opacity 120ms;
+}
+
+.chart-bar.is-dim,
+.chart-slice.is-dim {
+  opacity: 0.4;
+}
+
+.chart-slice {
+  fill: var(--c);
+  stroke: var(--surface);
+  stroke-width: 2;
+  transition: opacity 120ms;
+}
+
+circle.chart-slice {
+  fill: none;
+  stroke: var(--c);
+}
+
+.chart-empty {
+  stroke: var(--surface-3);
+}
+
+.chart-center-value {
+  fill: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-center-label {
+  fill: var(--text-muted);
+  font-size: 12px;
+}
+
+.chart-donut {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.chart-donut .chart-svg {
+  width: min(220px, 100%);
+}
+
+.chart-tooltip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  min-width: 150px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.8125rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.chart-tooltip-title {
+  margin-bottom: 4px;
+  color: var(--text-muted);
+}
+
+.chart-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-tooltip-row strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-tooltip-row span:last-child {
+  color: var(--text-muted);
+}
+
+/* Series keys: a short line for line series, a square for bars and slices. */
+.chart-key {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  flex: none;
+  border-top: 2px solid var(--c);
+}
+
+.chart-key.is-dashed {
+  border-top-style: dashed;
+}
+
+.chart-key.is-rect {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-table {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.legend-table li {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-table .num {
+  color: var(--text-muted);
+  min-width: 3.5ch;
+  text-align: right;
+}
+
+.chart-table {
+  margin-top: 12px;
+  font-size: 0.875rem;
+}
+
+.chart-table summary {
+  width: fit-content;
+  color: var(--primary-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chart-table .table-wrap {
+  max-height: 260px;
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.chart-table .table th,
+.chart-table .table td {
+  padding: 8px 12px;
+}
+
+@media (forced-colors: active) {
+  .chart-line,
+  .chart-crosshair {
+    stroke: CanvasText;
+  }
+
+  .chart-bar,
+  .chart-slice {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+
+  .chart-key {
+    border-color: CanvasText;
+    background: CanvasText;
+  }
+}
