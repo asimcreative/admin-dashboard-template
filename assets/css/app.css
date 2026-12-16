@@ -23,7 +23,7 @@
   --border-strong: #c9cfdc;
   --text: #151a26;
   --text-muted: #566074;
-  --text-subtle: #6b7488;
+  --text-subtle: #5f687c;
 
   --primary: #4f46e5;
   --primary-hover: #4338ca;
@@ -2808,7 +2808,7 @@ th[aria-sort="ascending"] .sort-button .icon {
     --border-strong: #c9cfdc;
     --text: #151a26;
     --text-muted: #566074;
-    --text-subtle: #6b7488;
+    --text-subtle: #5f687c;
     --primary-text: #3f37c9;
     --success: #157f3b;
     --success-soft: #e6f6ec;
