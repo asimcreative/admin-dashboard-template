@@ -300,7 +300,7 @@ function initShortcuts() {
   });
 }
 
-/* Demo-only links: show a note instead of navigating to a missing page ---- */
+/* Demo-only buttons ([data-demo]) explain what they would do in a real app */
 
 function initDemoLinks() {
   document.addEventListener('click', (event) => {
