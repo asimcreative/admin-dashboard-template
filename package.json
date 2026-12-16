@@ -1,0 +1,38 @@
+{
+  "name": "admin-dashboard-template",
+  "version": "1.0.0",
+  "description": "A free admin dashboard template in plain HTML, modern CSS and vanilla JavaScript: collapsible sidebar, KPI cards, SVG line/bar/donut charts, sortable and filterable orders table, products, customers, invoices, settings, login and register pages, dark and light themes. No frameworks, no CDN.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "validate": "html-validate \"*.html\"",
+    "test": "npm run validate && node --test"
+  },
+  "keywords": [
+    "admin-dashboard",
+    "admin-template",
+    "dashboard-template",
+    "html-css-javascript",
+    "svg-charts",
+    "data-table",
+    "dark-mode",
+    "no-framework"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/admin-dashboard-template/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/admin-dashboard-template.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/admin-dashboard-template/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "html-validate": "^11.29.0"
+  }
+}
