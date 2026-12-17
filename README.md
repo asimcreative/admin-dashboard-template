@@ -9,6 +9,8 @@ Orbit Admin is a free, open-source admin dashboard template in plain HTML, moder
 
 **Live demo:** <https://asimcreative.github.io/admin-dashboard-template/>
 
+The sign-in and register pages and the change password form are not published as live pages, so they can't be mistaken for a real sign-in page; download the repository or open the files locally to try them. Screenshots: [sign in](docs/login.webp), [register](docs/register.webp).
+
 **Get the code:** `git clone https://github.com/asimcreative/admin-dashboard-template.git` then `npm start` (see [Quick start](#quick-start)).
 
 ![Orbit Admin dashboard in dark mode with KPI cards, a revenue line chart and an orders by channel donut chart](assets/img/og-image.png)
@@ -23,8 +25,8 @@ Orbit Admin is a free, open-source admin dashboard template in plain HTML, moder
 | Customer detail | `customer.html?id=c-1001` | Profile, tags, lifetime spend, monthly spend chart, order history, customer directory, notes saved in the browser |
 | Invoices | `invoices.html` | Outstanding, overdue and paid totals, status filters, printable invoice preview with exact totals, overdue detection |
 | Settings | `settings.html` | Tabs for profile, notifications, security and appearance. Validated forms, password strength meter, show password buttons, delete account dialog, theme choice |
-| Sign in | `login.html` | Split layout with CSS art, validation, show password, demo account button |
-| Register | `register.html` | Validation, password strength meter, terms checkbox |
+| Sign in | [`login.html`](login.html) ([screenshot](docs/login.webp)) | Split layout with CSS art, validation, show password, demo account button. Not on the live demo |
+| Register | [`register.html`](register.html) ([screenshot](docs/register.webp)) | Validation, password strength meter, terms checkbox. Not on the live demo |
 | 404 | `404.html` | Self-contained error page. GitHub Pages serves it for any missing URL |
 
 ## Features
@@ -52,6 +54,8 @@ Then open <http://127.0.0.1:8080/>. `npm start` runs a tiny static server (`scri
 Any static server works: `python -m http.server 8080`, the VS Code Live Server extension, nginx and so on. Opening the HTML files straight from disk (`file://`) will not load the data, because browsers block ES modules and `fetch()` there. The page shows a message explaining this.
 
 To publish on GitHub Pages, push the repository and enable Pages for the `main` branch, root folder. All paths are relative, so it also works from a subfolder on any host.
+
+The live demo of this repository is published differently: `.github/workflows/pages.yml` runs `node scripts/build-pages.mjs _site`, which copies the site without `login.html` and `register.html`, points the links to them at the screenshots in `docs/`, and swaps the change password form in `settings.html` for a short note. The workflow fails if any published file has a password field.
 
 ## Customise
 
@@ -158,6 +162,8 @@ assets/
     pages/             one module per page
 data/                  demo data (JSON)
 scripts/serve.mjs      local preview server
+scripts/build-pages.mjs  copy of the site for the live demo (see Quick start)
+docs/                  screenshots of the sign-in and register pages
 test/                  node:test suites
 ```
 
