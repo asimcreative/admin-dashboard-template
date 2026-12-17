@@ -14,7 +14,7 @@ const read = (file) => readFileSync(join(root, file), 'utf8');
 
 function walk(dir, out = []) {
   for (const name of readdirSync(join(root, dir))) {
-    if (['node_modules', '.git'].includes(name)) continue;
+    if (['node_modules', '.git', '_site'].includes(name)) continue;
     const path = join(dir, name);
     if (statSync(join(root, path)).isDirectory()) walk(path, out);
     else out.push(path.replace(/\\/g, '/'));
@@ -205,7 +205,7 @@ test('no tool or vendor names that do not belong in the template', () => {
   } catch {
     tracked = files;
   }
-  const textual = tracked.filter((f) => !['.png', '.jpg', '.ico', '.woff2'].includes(extname(f)) && existsSync(join(root, f)));
+  const textual = tracked.filter((f) => !['.png', '.jpg', '.webp', '.ico', '.woff2'].includes(extname(f)) && existsSync(join(root, f)));
   const hits = textual.filter((f) => pattern.test(read(f))).map((f) => relative(root, join(root, f)));
   assert.deepEqual(hits, []);
 });

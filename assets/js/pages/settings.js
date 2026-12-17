@@ -78,28 +78,31 @@ document.getElementById('notifications-form').addEventListener('submit', (event)
 /* Security */
 
 const passwordForm = document.getElementById('password-form');
-const meter = document.getElementById('strength-meter');
-const strengthText = document.getElementById('strength-text');
-passwordForm.newPassword.addEventListener('input', (event) => {
-  const { score, label } = passwordStrength(event.target.value);
-  meter.dataset.score = String(event.target.value ? Math.max(1, score) : 0);
-  strengthText.textContent = event.target.value
-    ? `Strength: ${label}.${score < 3 ? ' Add length and mix letters, numbers and symbols.' : ''}`
-    : 'Use 12 or more characters with a mix of letters, numbers and symbols.';
-});
+// The published demo leaves this form out (see scripts/build-pages.mjs).
+if (passwordForm) {
+  const meter = document.getElementById('strength-meter');
+  const strengthText = document.getElementById('strength-text');
+  passwordForm.newPassword.addEventListener('input', (event) => {
+    const { score, label } = passwordStrength(event.target.value);
+    meter.dataset.score = String(event.target.value ? Math.max(1, score) : 0);
+    strengthText.textContent = event.target.value
+      ? `Strength: ${label}.${score < 3 ? ' Add length and mix letters, numbers and symbols.' : ''}`
+      : 'Use 12 or more characters with a mix of letters, numbers and symbols.';
+  });
 
-attachValidation(passwordForm, {
-  currentPassword: [rules.required('Enter your current password')],
-  newPassword: [rules.required('Enter a new password'), rules.minLength(8, 'Use at least 8 characters'), rules.strongPassword('Choose a stronger password')],
-  confirmPassword: [rules.required('Enter the new password again'), rules.matches('newPassword', 'The passwords do not match')],
-}, {
-  onSuccess: (values, form) => {
-    form.reset();
-    meter.dataset.score = '0';
-    toast('Password updated (demo only, nothing was changed).');
-  },
-});
-initPasswordToggles(passwordForm);
+  attachValidation(passwordForm, {
+    currentPassword: [rules.required('Enter your current password')],
+    newPassword: [rules.required('Enter a new password'), rules.minLength(8, 'Use at least 8 characters'), rules.strongPassword('Choose a stronger password')],
+    confirmPassword: [rules.required('Enter the new password again'), rules.matches('newPassword', 'The passwords do not match')],
+  }, {
+    onSuccess: (values, form) => {
+      form.reset();
+      meter.dataset.score = '0';
+      toast('Password updated (demo only, nothing was changed).');
+    },
+  });
+  initPasswordToggles(passwordForm);
+}
 
 const dialog = document.getElementById('delete-dialog');
 const deleteForm = document.getElementById('delete-form');

@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Security
+
+- The live demo no longer publishes the sign-in and register pages or the change password form, so the demo can't be mistaken for a real sign-in page. GitHub Pages now deploys from `.github/workflows/pages.yml`, which runs `scripts/build-pages.mjs` to copy the site without `login.html` and `register.html`, point the "Sign in", "Register" and "Sign out" links at screenshots in `docs/`, and replace the change password form in `settings.html` with a note that links to the source. The workflow fails if any published file has a password field. All files stay in the repository.
+
+### Changed
+
+- `settings.js` skips the password form code when the form is not on the page.
+- New `test/pages.test.js` checks the published copy: no sign-in or register page, no password field, and every local link resolves.
+
 ## 1.0.1 - 2026-12-16
 
 ### Security
