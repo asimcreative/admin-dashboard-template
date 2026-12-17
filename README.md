@@ -1,6 +1,6 @@
-# Orbit Admin: HTML Admin Dashboard Template
+# Orbit Admin: free admin dashboard template in HTML, CSS and JavaScript
 
-A free, good-looking **admin dashboard template in plain HTML, modern CSS and vanilla JavaScript**. It has a collapsible sidebar, KPI cards, its own small SVG chart module (line, bar, donut, sparkline), a sortable and filterable orders table, products, customer details, invoices, settings, sign in, register and a 404 page. Light and dark themes are included. There are no frameworks, no CDN, no build step and no trackers.
+Orbit Admin is a free, open-source admin dashboard template in plain HTML, modern CSS and vanilla JavaScript for developers who want a ready-made admin panel without a framework. It has a collapsible sidebar, KPI cards, its own small SVG chart module (line, bar, donut, sparkline), a sortable and filterable orders table, products, customer details, invoices, settings, sign in, register and a 404 page, with light and dark themes. There are no frameworks, no CDN, no build step and no trackers. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-4f46e5.svg)](LICENSE)
 ![No dependencies](https://img.shields.io/badge/runtime%20dependencies-0-157f3b.svg)
@@ -8,6 +8,8 @@ A free, good-looking **admin dashboard template in plain HTML, modern CSS and va
 [![CI](https://github.com/asimcreative/admin-dashboard-template/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/admin-dashboard-template/actions/workflows/ci.yml)
 
 **Live demo:** <https://asimcreative.github.io/admin-dashboard-template/>
+
+**Get the code:** `git clone https://github.com/asimcreative/admin-dashboard-template.git` then `npm start` (see [Quick start](#quick-start)).
 
 ![Orbit Admin dashboard in dark mode with KPI cards, a revenue line chart and an orders by channel donut chart](assets/img/og-image.png)
 
@@ -176,6 +178,32 @@ npm test
 ## Browser support
 
 Current versions of Chrome, Edge, Firefox and Safari (2023 and later). The template uses ES modules, CSS custom properties, `color-mix()`, `:has()`, `<dialog>`, the `inert` attribute and `ResizeObserver`.
+
+## FAQ
+
+### Is Orbit Admin free to use?
+
+Yes. It is MIT licensed, so you can use it in personal and commercial projects, including client work.
+
+### Does it need React, Bootstrap, a CDN or a build step?
+
+No. It is plain HTML, modern CSS and vanilla JavaScript with no runtime dependencies, no CDN and no build step. The charts are drawn by its own small SVG module instead of a chart library.
+
+### Can I connect it to my own backend or API?
+
+Yes. The demo reads local JSON files from `data/`; swap the `fetch` calls in `assets/js/data.js` for your API (see [Data](#data)).
+
+### Does it support dark mode?
+
+Yes. It has light and dark themes that follow the system setting until the user picks one, and the choice is saved in `localStorage`.
+
+### Why does nothing load when I open the HTML file directly?
+
+Browsers block ES modules and `fetch()` on `file://` URLs. Run `npm start` or any static server, such as `python -m http.server 8080`, and open the page over http.
+
+### Is it responsive?
+
+Yes. The layout works down to 360px wide: the sidebar becomes a drawer below 1024px and wide tables scroll inside their card.
 
 ## Contributing
 

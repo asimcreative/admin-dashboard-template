@@ -860,9 +860,7 @@ textarea {
 .content {
   flex: 1;
   width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 28px 24px 40px;
+  padding: 28px clamp(16px, 2vw, 40px) 40px;
 }
 
 .page-header {
@@ -1397,6 +1395,33 @@ label,
 
 .card-body {
   padding: 18px 20px 20px;
+}
+
+/* About and FAQ cards on the dashboard */
+.about-text p {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px 24px;
+}
+
+.faq-item h3 {
+  margin: 0 0 4px;
+  font-size: 0.9375rem;
+}
+
+.faq-item p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
 }
 
 .card-footer {
@@ -2590,7 +2615,7 @@ th[aria-sort="ascending"] .sort-button .icon {
 /* Settings --------------------------------------------------------------- */
 
 .settings-panel {
-  max-width: 860px;
+  max-width: none;
 }
 
 .settings-panel:focus-visible {
