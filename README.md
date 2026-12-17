@@ -5,6 +5,7 @@ A free, good-looking **admin dashboard template in plain HTML, modern CSS and va
 [![License: MIT](https://img.shields.io/badge/license-MIT-4f46e5.svg)](LICENSE)
 ![No dependencies](https://img.shields.io/badge/runtime%20dependencies-0-157f3b.svg)
 ![HTML CSS JS](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-0b6aa2.svg)
+[![CI](https://github.com/asimcreative/admin-dashboard-template/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/admin-dashboard-template/actions/workflows/ci.yml)
 
 **Live demo:** <https://asimcreative.github.io/admin-dashboard-template/>
 
@@ -44,7 +45,7 @@ cd admin-dashboard-template
 npm start
 ```
 
-Then open <http://127.0.0.1:8080/>. `npm start` runs a tiny static server (`scripts/serve.mjs`, Node 18+, no dependencies) that also serves `404.html` for unknown paths, like GitHub Pages does.
+Then open <http://127.0.0.1:8080/>. `npm start` runs a tiny static server (`scripts/serve.mjs`, no dependencies) that also serves `404.html` for unknown paths, like GitHub Pages does.
 
 Any static server works: `python -m http.server 8080`, the VS Code Live Server extension, nginx and so on. Opening the HTML files straight from disk (`file://`) will not load the data, because browsers block ES modules and `fetch()` there. The page shows a message explaining this.
 
