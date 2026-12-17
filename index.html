@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Orbit Admin: free HTML admin dashboard template</title>
-  <meta name="description" content="A free admin dashboard template in plain HTML, modern CSS and vanilla JavaScript. Collapsible sidebar, KPI cards, SVG charts, sortable orders table, invoices, settings and auth pages, with dark mode.">
+  <title>Admin Dashboard Template in HTML, CSS and JS: Orbit Admin</title>
+  <meta name="description" content="Free admin dashboard template in plain HTML, CSS and vanilla JavaScript: SVG charts, sortable tables, invoices, settings, login pages and dark mode.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://asimcreative.github.io/admin-dashboard-template/">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="theme-color" content="#111527">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Orbit Admin">
-  <meta property="og:title" content="Orbit Admin: free HTML admin dashboard template">
+  <meta property="og:title" content="Admin Dashboard Template in HTML, CSS and JS: Orbit Admin">
   <meta property="og:description" content="Plain HTML, CSS and JavaScript admin panel with SVG charts, data tables, invoices, settings, auth pages and dark mode. No frameworks.">
   <meta property="og:url" content="https://asimcreative.github.io/admin-dashboard-template/">
   <meta property="og:image" content="https://asimcreative.github.io/admin-dashboard-template/assets/img/og-image.png">
@@ -19,6 +19,83 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Orbit Admin dashboard with KPI cards, a revenue line chart and a sales channel donut chart">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Orbit Admin",
+        "alternateName": "Admin Dashboard Template",
+        "url": "https://asimcreative.github.io/admin-dashboard-template/",
+        "description": "A free admin dashboard template in plain HTML, modern CSS and vanilla JavaScript with SVG charts, sortable tables, invoices, settings, auth pages and dark mode.",
+        "codeRepository": "https://github.com/asimcreative/admin-dashboard-template",
+        "programmingLanguage": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "image": "https://asimcreative.github.io/admin-dashboard-template/assets/img/og-image.png",
+        "author": {
+          "@type": "Person",
+          "name": "Muhammad Asim Saleem",
+          "url": "https://www.asimsaleem.dev",
+          "sameAs": [
+            "https://github.com/asimcreative",
+            "https://www.linkedin.com/in/asimcreative/"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Orbit Admin free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It is MIT licensed, so you can use it in personal and commercial projects, including client work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it need a framework, CDN or build step?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is plain HTML, modern CSS and vanilla JavaScript with no frameworks, no CDN, no build step and no trackers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I connect it to my own backend or API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The demo reads local JSON files from the data folder; swap the fetch calls in assets/js/data.js for your API."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it support dark mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It has light and dark themes that follow the system setting until the user picks one, and the choice is saved in localStorage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does nothing load when I open the HTML file directly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Browsers block ES modules and fetch() on file:// URLs. Run npm start or any static server, such as python -m http.server 8080, and open the page over http."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/app.css">
   <link rel="stylesheet" href="assets/css/charts.css">
@@ -278,6 +355,54 @@
             </div>
             <div class="card-body">
               <ul class="goal-list" id="goals"></ul>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid grid-1-2">
+          <section class="card" aria-labelledby="about-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="about-title">About this template</h2>
+                <p class="card-subtitle">Free and open source, MIT licensed</p>
+              </div>
+            </div>
+            <div class="card-body about-text">
+              <p>Orbit Admin is a free, open-source admin dashboard template in plain HTML, modern CSS and vanilla JavaScript for developers who need a ready-made admin panel without a framework. It includes this dashboard plus orders, products, customer, invoices, settings, sign in, register and 404 pages, with its own SVG charts and light and dark themes.</p>
+              <p>Built by Muhammad Asim Saleem. <a href="https://github.com/asimcreative/admin-dashboard-template">Get the source on GitHub</a>.</p>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="faq-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="faq-title">Frequently asked questions</h2>
+                <p class="card-subtitle">Using the template in your own project</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="faq-list">
+                <div class="faq-item">
+                  <h3>Is Orbit Admin free to use?</h3>
+                  <p>Yes. It is MIT licensed, so you can use it in personal and commercial projects, including client work.</p>
+                </div>
+                <div class="faq-item">
+                  <h3>Does it need a framework, CDN or build step?</h3>
+                  <p>No. It is plain HTML, modern CSS and vanilla JavaScript with no frameworks, no CDN, no build step and no trackers.</p>
+                </div>
+                <div class="faq-item">
+                  <h3>Can I connect it to my own backend or API?</h3>
+                  <p>Yes. The demo reads local JSON files from the <code>data</code> folder; swap the <code>fetch</code> calls in <code>assets/js/data.js</code> for your API.</p>
+                </div>
+                <div class="faq-item">
+                  <h3>Does it support dark mode?</h3>
+                  <p>Yes. It has light and dark themes that follow the system setting until the user picks one, and the choice is saved in <code>localStorage</code>.</p>
+                </div>
+                <div class="faq-item">
+                  <h3>Why does nothing load when I open the HTML file directly?</h3>
+                  <p>Browsers block ES modules and <code>fetch()</code> on <code>file://</code> URLs. Run <code>npm start</code> or any static server, such as <code>python -m http.server 8080</code>, and open the page over http.</p>
+                </div>
+              </div>
             </div>
           </section>
         </div>

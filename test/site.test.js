@@ -106,7 +106,7 @@ test('nothing is loaded from another origin', () => {
 });
 
 test('absolute links only point to the author site and the source repository', () => {
-  const allowed = [/^https:\/\/www\.asimsaleem\.dev\/?$/, /^https:\/\/github\.com\/asimcreative\/admin-dashboard-template\/?$/, /^https:\/\/asimcreative\.github\.io\/admin-dashboard-template\//, /^http:\/\/www\.w3\.org\/2000\/svg/, /^https:\/\/www\.example\.com$/];
+  const allowed = [/^https:\/\/www\.asimsaleem\.dev\/?$/, /^https:\/\/github\.com\/asimcreative\/admin-dashboard-template\/?$/, /^https:\/\/asimcreative\.github\.io\/admin-dashboard-template\//, /^http:\/\/www\.w3\.org\/2000\/svg/, /^https:\/\/www\.example\.com$/, /^https:\/\/schema\.org\/?$/, /^https:\/\/github\.com\/asimcreative\/?$/, /^https:\/\/www\.linkedin\.com\/in\/asimcreative\/?$/, /^https:\/\/opensource\.org\/licenses\/MIT$/];
   for (const file of htmlFiles) {
     for (const url of read(file).match(/https?:\/\/[^\s"'<>)]+/g) || []) {
       assert.ok(allowed.some((re) => re.test(url)), `${file}: unexpected absolute URL ${url}`);
