@@ -63,6 +63,14 @@ export function formatDate(iso, options = {}) {
   }).format(date);
 }
 
+// Today's date as "YYYY-MM-DD" on the user's own calendar. Unlike
+// toISOString().slice(0, 10), which is the UTC date, this does not report
+// yesterday between midnight and the UTC offset (until 05:00 in Pakistan).
+export function localIsoDate(date = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
 // "5 min ago", "3 h ago", "2 d ago" relative to `now`.
 export function timeAgo(iso, now = new Date()) {
   const then = new Date(iso).getTime();
