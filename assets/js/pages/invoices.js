@@ -1,11 +1,11 @@
 import { loadAll, showLoadError } from '../data.js';
 import { escapeHtml, toast } from '../app.js';
 import { invoiceTotals, effectiveStatus, daysBetween } from '../lib/invoice.js';
-import { formatCurrency, formatDate, humanize } from '../lib/format.js';
+import { formatCurrency, formatDate, humanize, localIsoDate } from '../lib/format.js';
 
 const list = document.getElementById('invoice-list');
 const filters = document.getElementById('invoice-filters');
-const today = new Date().toISOString().slice(0, 10);
+const today = localIsoDate();
 
 async function init() {
   let app;

@@ -2,7 +2,7 @@ import { loadAll, showLoadError } from '../data.js';
 import { escapeHtml, avatarHue, toast } from '../app.js';
 import { mountBarChart } from '../chart-ui.js';
 import { filterRows, sortRows } from '../lib/table.js';
-import { formatCurrency, formatDate, formatNumber, initials, humanize } from '../lib/format.js';
+import { formatCurrency, formatDate, formatNumber, initials, humanize, localIsoDate } from '../lib/format.js';
 
 const MONTHS = [['2026-10', 'Oct'], ['2026-11', 'Nov'], ['2026-12', 'Dec']];
 
@@ -134,7 +134,7 @@ async function init() {
     }
     error.textContent = '';
     field.removeAttribute('aria-invalid');
-    saveNotes(customer.id, [...readNotes(customer.id), { text, date: new Date().toISOString().slice(0, 10), author: 'Hira Qureshi' }]);
+    saveNotes(customer.id, [...readNotes(customer.id), { text, date: localIsoDate(), author: 'Hira Qureshi' }]);
     field.value = '';
     renderNotes();
     toast('Note saved in this browser.');

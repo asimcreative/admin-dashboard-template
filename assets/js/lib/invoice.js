@@ -1,6 +1,8 @@
 // Invoice maths in integer cents, so totals never drift by a cent
 // (0.1 + 0.2 style floating point errors).
 
+import { localIsoDate } from './format.js';
+
 const toCents = (amount) => Math.round((Number(amount) || 0) * 100);
 
 // Rounds half away from zero, the way accountants expect.
@@ -34,7 +36,7 @@ export function invoiceTotals({ items = [], taxRate = 0, discount = 0 } = {}) {
 }
 
 // A sent invoice past its due date is overdue, whatever the stored status says.
-export function effectiveStatus(invoice, today = new Date().toISOString().slice(0, 10)) {
+export function effectiveStatus(invoice, today = localIsoDate()) {
   if (invoice.status === 'sent' && invoice.due && invoice.due < today) return 'overdue';
   return invoice.status;
 }

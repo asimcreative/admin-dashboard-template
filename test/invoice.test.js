@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lineTotalCents, invoiceTotals, effectiveStatus, daysBetween } from '../assets/js/lib/invoice.js';
+import { localIsoDate } from '../assets/js/lib/format.js';
 
 test('lineTotalCents multiplies in cents', () => {
   assert.equal(lineTotalCents({ qty: 3, unitPrice: 0.1 }), 30);
@@ -48,4 +49,18 @@ test('daysBetween counts whole days', () => {
   assert.equal(daysBetween('2026-12-01', '2026-12-16'), 15);
   assert.equal(daysBetween('2026-12-16', '2026-12-01'), -15);
   assert.equal(daysBetween('2026-03-28', '2026-03-30'), 2, 'ignores DST changes');
+});
+
+test('"today" is the local calendar date, not the UTC one', () => {
+  const saved = process.env.TZ;
+  process.env.TZ = 'Asia/Karachi';
+  try {
+    // 00:30 on 16 December in Karachi is still 15 December in UTC.
+    const justAfterMidnight = new Date('2026-12-15T19:30:00Z');
+    assert.equal(localIsoDate(justAfterMidnight), '2026-12-16');
+    assert.equal(effectiveStatus({ status: 'sent', due: '2026-12-15' }, localIsoDate(justAfterMidnight)), 'overdue');
+  } finally {
+    if (saved === undefined) delete process.env.TZ;
+    else process.env.TZ = saved;
+  }
 });
