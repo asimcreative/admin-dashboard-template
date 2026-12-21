@@ -1,4 +1,4 @@
-// Client-side table logic: sorting, filtering and pagination.
+// Client-side table logic: sorting, filtering, pagination and CSV export.
 // Pure functions that never mutate their input.
 
 function detectType(value) {
@@ -99,4 +99,19 @@ export function pageList(current, pages, siblings = 1) {
     result.push(p);
   });
   return result;
+}
+
+// One CSV cell. Spreadsheet apps run a cell that starts with =, +, -, @, tab or
+// carriage return as a formula, so a customer named "=HYPERLINK(...)" would run
+// when the export is opened. Such cells get a leading apostrophe, except signed
+// values that are clearly just numbers ("-500", "+92 300 0000000").
+export function csvCell(value) {
+  let text = String(value ?? '');
+  if (/^[=@\t\r]/.test(text) || (/^[+-]/.test(text) && !/^[+-][\d\s().,-]*$/.test(text))) text = `'${text}`;
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+// CSV text with CRLF line endings (RFC 4180) for an array of rows.
+export function toCsv(rows) {
+  return rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
 }

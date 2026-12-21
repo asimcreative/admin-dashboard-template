@@ -2,6 +2,7 @@ import { loadAll, showLoadError } from '../data.js';
 import { icon, escapeHtml, avatarHue } from '../app.js';
 import { mountLineChart, mountBarChart, mountDonutChart } from '../chart-ui.js';
 import { sparkline } from '../lib/charts.js';
+import { toCsv } from '../lib/table.js';
 import {
   formatCurrency, formatNumber, formatPercent, formatDate, percentChange, formatDelta, initials, humanize,
 } from '../lib/format.js';
@@ -26,12 +27,6 @@ function dataTable(caption, headers, rows) {
   </table>`;
 }
 
-function toCsv(rows) {
-  return rows.map((row) => row.map((cell) => {
-    const text = String(cell);
-    return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-  }).join(',')).join('\n');
-}
 
 async function init() {
   let app;

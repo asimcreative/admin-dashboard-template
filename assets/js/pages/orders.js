@@ -1,6 +1,6 @@
 import { loadAll, showLoadError } from '../data.js';
 import { escapeHtml, avatarHue, icon } from '../app.js';
-import { sortRows, filterRows, paginate, pageList } from '../lib/table.js';
+import { sortRows, filterRows, paginate, pageList, toCsv } from '../lib/table.js';
 import { formatCurrency, formatDate, initials, humanize } from '../lib/format.js';
 
 const form = document.getElementById('order-filters');
@@ -159,10 +159,8 @@ async function init() {
 
   document.getElementById('export-orders').addEventListener('click', () => {
     const rows = visibleRows(orders);
-    const escape = (cell) => (/[",\n]/.test(String(cell)) ? `"${String(cell).replace(/"/g, '""')}"` : String(cell));
-    const csv = [['Order', 'Date', 'Customer', 'Email', 'Channel', 'Items', 'Status', 'Payment', 'Total'],
-      ...rows.map((o) => [o.id, o.date, o.customer, o.email, o.channel, o.items, o.status, o.payment, o.total])]
-      .map((row) => row.map(escape).join(',')).join('\n');
+    const csv = toCsv([['Order', 'Date', 'Customer', 'Email', 'Channel', 'Items', 'Status', 'Payment', 'Total'],
+      ...rows.map((o) => [o.id, o.date, o.customer, o.email, o.channel, o.items, o.status, o.payment, o.total])]);
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const link = Object.assign(document.createElement('a'), { href: url, download: 'orbit-orders.csv' });
     document.body.append(link);
