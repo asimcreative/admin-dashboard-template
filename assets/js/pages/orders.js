@@ -1,6 +1,6 @@
 import { loadAll, showLoadError } from '../data.js';
 import { escapeHtml, avatarHue, icon } from '../app.js';
-import { sortRows, filterRows, paginate, pageList, toCsv } from '../lib/table.js';
+import { sortRows, filterRows, paginate, pageList, toCsv, readTableState } from '../lib/table.js';
 import { formatCurrency, formatDate, initials, humanize } from '../lib/format.js';
 
 const form = document.getElementById('order-filters');
@@ -11,16 +11,16 @@ const headers = [...document.querySelectorAll('#orders-table th[data-sort]')];
 const dialog = document.getElementById('order-dialog');
 
 // Table state lives in the URL, so a filtered view can be bookmarked or shared.
-const params = new URLSearchParams(location.search);
-const state = {
-  q: params.get('q') || '',
-  status: params.get('status') || 'all',
-  channel: params.get('channel') || 'all',
-  size: Number(params.get('size')) || 10,
-  page: Number(params.get('page')) || 1,
-  sort: params.get('sort') || 'date',
-  dir: params.get('dir') === 'asc' ? 'asc' : 'desc',
-};
+const optionValues = (select) => [...select.options].map((option) => option.value);
+const state = readTableState(new URLSearchParams(location.search), {
+  q: '', status: 'all', channel: 'all', size: 10, page: 1, sort: 'date', dir: 'desc',
+}, {
+  status: optionValues(form.status),
+  channel: optionValues(form.channel),
+  size: optionValues(form.size).map(Number),
+  sort: headers.map((th) => th.dataset.sort),
+  dir: ['asc', 'desc'],
+});
 
 function syncUrl() {
   const next = new URLSearchParams();
@@ -59,8 +59,8 @@ async function init() {
   const money = (v) => formatCurrency(v, app);
 
   form.q.value = state.q;
-  form.status.value = [...form.status.options].some((o) => o.value === state.status) ? state.status : 'all';
-  form.channel.value = [...form.channel.options].some((o) => o.value === state.channel) ? state.channel : 'all';
+  form.status.value = state.status;
+  form.channel.value = state.channel;
   form.size.value = String(state.size);
   const topSearch = document.getElementById('global-search');
   if (topSearch) topSearch.value = state.q;

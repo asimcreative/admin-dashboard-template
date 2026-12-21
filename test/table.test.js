@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compareValues, sortRows, filterRows, paginate, pageList, csvCell, toCsv } from '../assets/js/lib/table.js';
+import { compareValues, sortRows, filterRows, paginate, pageList, csvCell, toCsv, readTableState } from '../assets/js/lib/table.js';
 
 const rows = [
   { id: 'A-3', customer: 'Bilal Khan', total: 120.5, date: '2026-12-02', status: 'paid' },
@@ -82,4 +82,16 @@ test('csvCell quotes only when needed and defuses spreadsheet formulas', () => {
 
 test('toCsv joins cells and rows', () => {
   assert.equal(toCsv([['Order', 'Total'], ['A-1', 980]]), 'Order,Total\r\nA-1,980');
+});
+
+test('readTableState keeps valid URL values and drops unknown ones', () => {
+  const defaults = { q: '', status: 'all', size: 10, page: 1, sort: 'date', dir: 'desc' };
+  const allowed = { status: ['all', 'shipped'], size: [10, 25], sort: ['date', 'total'], dir: ['asc', 'desc'] };
+  const read = (query) => readTableState(new URLSearchParams(query), defaults, allowed);
+  assert.deepEqual(read(''), defaults);
+  assert.deepEqual(read('q=mateo&status=shipped&size=25&page=3&sort=total&dir=asc'), {
+    q: 'mateo', status: 'shipped', size: 25, page: 3, sort: 'total', dir: 'asc',
+  });
+  assert.deepEqual(read('status=paid&size=7&page=-2&sort=nope&dir=up'), defaults);
+  assert.deepEqual(read('page=1.5&size=abc&status='), defaults);
 });
