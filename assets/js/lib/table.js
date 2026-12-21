@@ -115,3 +115,20 @@ export function csvCell(value) {
 export function toCsv(rows) {
   return rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
 }
+
+// Table state from the page URL. The query string can be edited, cut short or
+// out of date, so every value is checked against `allowed` ({ status: [...] })
+// and replaced by its default when the page has no such option.
+export function readTableState(params, defaults, allowed = {}) {
+  const state = { ...defaults };
+  for (const [key, fallback] of Object.entries(defaults)) {
+    const raw = params.get(key);
+    if (raw === null || raw === '') continue;
+    const value = typeof fallback === 'number' ? Number(raw) : raw;
+    const ok = allowed[key]
+      ? allowed[key].includes(value)
+      : typeof value === 'string' || (Number.isInteger(value) && value > 0);
+    if (ok) state[key] = value;
+  }
+  return state;
+}
