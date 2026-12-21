@@ -15,6 +15,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Fixed
 
+- Orders and dashboard CSV downloads: cells that start with `=`, `+`, `-`, `@`, a tab or a carriage return get a leading apostrophe, so a customer named `=HYPERLINK(...)` is not run as a formula when the file is opened in Excel, LibreOffice or Google Sheets. Phone numbers and plain negative numbers are left as they are. A carriage return inside a cell is now quoted too. Both pages share `toCsv()` in `assets/js/lib/table.js`, with unit tests.
 - Invoices used the UTC date as "today", so between midnight and the UTC offset (until 05:00 in Pakistan) an invoice due the day before was not shown as overdue yet and "Due in" counts were a day off; new customer notes were dated the day before too. A new `localIsoDate()` helper in `format.js` now gives the date on the user's own calendar.
 
 ## 1.0.1 - 2026-12-16
