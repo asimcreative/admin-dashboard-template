@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lineTotalCents, invoiceTotals, effectiveStatus, daysBetween } from '../assets/js/lib/invoice.js';
+import { lineTotalCents, invoiceTotals, orderShipping, effectiveStatus, daysBetween } from '../assets/js/lib/invoice.js';
 import { localIsoDate } from '../assets/js/lib/format.js';
 
 test('lineTotalCents multiplies in cents', () => {
@@ -36,6 +36,13 @@ test('invoiceTotals caps the discount and handles empty invoices', () => {
   assert.equal(t.total, 0);
   assert.deepEqual(invoiceTotals(), { cents: { lines: [], subtotal: 0, discount: 0, tax: 0, total: 0 }, lines: [], subtotal: 0, discount: 0, tax: 0, total: 0 });
   assert.equal(invoiceTotals({ items: [{ qty: 1, unitPrice: 10 }], discount: -5 }).discount, 0, 'negative discount ignored');
+});
+
+test('orderShipping is exactly zero when the total only covers the lines', () => {
+  // 0.7 + 0.1 is 0.7999999999999999 in floating point, which is not "Free".
+  assert.equal(orderShipping({ lines: [{ qty: 1, price: 0.7 }, { qty: 1, price: 0.1 }], total: 0.8 }), 0);
+  assert.equal(orderShipping({ lines: [{ qty: 2, price: 10.05 }], total: 25.1 }), 5);
+  assert.equal(orderShipping({ lines: [{ qty: 1, price: 30 }], total: 20 }), 0, 'a discounted order has no negative shipping');
 });
 
 test('effectiveStatus marks unpaid invoices past due as overdue', () => {
