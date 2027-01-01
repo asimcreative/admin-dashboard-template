@@ -35,6 +35,12 @@ export function invoiceTotals({ items = [], taxRate = 0, discount = 0 } = {}) {
   };
 }
 
+// What an order total adds on top of its lines ({ qty, price }).
+export function orderShipping({ lines = [], total = 0 } = {}) {
+  const subtotal = lines.reduce((sum, line) => sum + lineTotalCents({ qty: line.qty, unitPrice: line.price }), 0);
+  return Math.max(0, toCents(total) - subtotal) / 100;
+}
+
 // A sent invoice past its due date is overdue, whatever the stored status says.
 export function effectiveStatus(invoice, today = localIsoDate()) {
   if (invoice.status === 'sent' && invoice.due && invoice.due < today) return 'overdue';

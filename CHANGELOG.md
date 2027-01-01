@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file. The format foll
 
 - The local preview server (`npm start`, `scripts/serve.mjs`) served hidden files such as `/.git/config` and `/.git/HEAD`, also when the dot was hidden behind an encoded backslash (`/%5C.git%5Cconfig`). Any path with a segment that starts with a dot now gets 404. The server already listened on 127.0.0.1 only, so this was reachable from the same machine, not the network.
 
+### Fixed
+
+- The order detail dialog could show "$0.00" shipping instead of "Free" when the order total equalled the sum of its lines, because of floating point rounding (0.7 + 0.1 is not exactly 0.8). Shipping is now worked out in cents.
+
 ## 1.0.2 - 2026-12-21
 
 ### Security

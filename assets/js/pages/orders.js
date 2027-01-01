@@ -2,6 +2,7 @@ import { loadAll, showLoadError } from '../data.js';
 import { escapeHtml, avatarHue, icon } from '../app.js';
 import { sortRows, filterRows, paginate, pageList, toCsv, readTableState } from '../lib/table.js';
 import { formatCurrency, formatDate, initials, humanize } from '../lib/format.js';
+import { orderShipping } from '../lib/invoice.js';
 
 const form = document.getElementById('order-filters');
 const body = document.getElementById('orders-body');
@@ -176,8 +177,7 @@ function openOrder(order, money) {
   if (!order) return;
   document.getElementById('order-dialog-title').textContent = `Order ${order.id}`;
   document.getElementById('order-dialog-customer').href = `customer.html?id=${encodeURIComponent(order.customerId)}`;
-  const subtotal = order.lines.reduce((sum, line) => sum + line.qty * line.price, 0);
-  const shipping = Math.max(0, order.total - subtotal);
+  const shipping = orderShipping(order);
   document.getElementById('order-dialog-content').innerHTML = `
     <dl class="dl-grid">
       <dt>Customer</dt><dd>${escapeHtml(order.customer)}</dd>
